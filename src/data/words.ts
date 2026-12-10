@@ -33,6 +33,13 @@ export const PIC: Record<string, string> = {
   fire: '🔥', rock: '🪨', log: '🪵', shell: '🐚', beach: '🏖️', volcano: '🌋', tent: '⛺', sea: '🌊', web: '🕸️', feather: '🪶',
   rose: '🌹', bone: '🦴', seat: '💺', card: '🃏', rope: '🪢', nail: '💅', stop: '🛑', top: '🔝', pin: '📌', gold: '🥇', cold: '🥶',
   coat2: '🧥', tub: '🛁', cub: '🐻', moo: '🐄', bow: '🎀', row: '🚣', no: '🙅', snow2: '☃️', spoon2: '🥄', mop: '🧽',
+  // words with sounds in the middle (Say it!)
+  puppy: '🐶', paper: '📄', hammer: '🔨', camel: '🐪', bunny: '🐰', potato: '🥔', butter: '🧈', kitten: '🐈', radio: '📻',
+  pumpkin: '🎃', dragon: '🐉', dolphin: '🐬', sofa: '🛋️', sunflower: '🌻', waffle: '🧇', bicycle: '🚲', castle: '🏰',
+  lizard: '🦎', present: '🎁', fishing: '🎣', seashell: '🐚', picture: '🖼️', magic: '🪄', angel: '👼', television: '📺',
+  yellow: '💛', melon: '🍈', parrot: '🦜', birthday: '🎂',
+  // listening pairs
+  sip: '🥤', chip: '🍟', she: '👩', shock: '⚡', pork: '🥓',
   // people
   boy: '👦', girl: '👧', baby: '👶', mum: '👩', dad: '👨', nana: '👵', pop: '👴', teacher: '🧑‍🏫', doctor: '🧑‍⚕️', friend: '🧒',
   witch: '🧙', fairy: '🧚', pirate: '🏴‍☠️', king: '🤴', queen: '👸', ghost: '👻', alien: '👽', clown: '🤡',

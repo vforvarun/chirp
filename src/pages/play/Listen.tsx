@@ -49,13 +49,18 @@ export function ListenGame() {
   }, [round]) // eslint-disable-line react-hooks/exhaustive-deps
   const [picked, setPicked] = useState<string | null>(null)
   const [mood, setMood] = useState<'idle' | 'happy'>('idle')
+  // “get to know the words” first (skipped for the mixed game), so the task is clear before any testing
+  const [ready, setReady] = useState(id === 'all')
+  useEffect(() => {
+    if (!ready) say(SAY.getToKnow)
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
-    if (finished) return
+    if (finished || !ready) return
     setPicked(null)
     const t = setTimeout(() => say(T.which(q.target)), 400)
     return () => clearTimeout(t)
-  }, [q, finished])
+  }, [q, finished, ready])
 
   const choose = async (w: string) => {
     if (picked) return
@@ -79,7 +84,23 @@ export function ListenGame() {
 
   return (
     <KidShell title="Listen and find" color={COLOR} mood={mood} back="/listen">
-      {finished ? (
+      {!ready ? (
+        <div className="flex flex-col items-center gap-5">
+          <div className="font-display text-2xl font-bold text-ink/70">👂 Meet the words</div>
+          <div className="flex flex-col gap-4">
+            {groups[0].pairs.map(([a, b]) => (
+              <div key={a + b} className="flex items-center justify-center gap-4 rounded-[2rem] bg-white/60 p-3">
+                <Pic w={a} size="md" />
+                <span className="font-display text-2xl font-bold text-ink/40">or</span>
+                <Pic w={b} size="md" />
+              </div>
+            ))}
+          </div>
+          <motion.button whileTap={{ scale: 0.92 }} onClick={() => (say(SAY.letsPlay), setReady(true))} className="rounded-full bg-mint px-8 py-4 font-display text-3xl font-bold text-white shadow-[0_6px_0_0_var(--color-mint-deep)]">
+            ▶ Let’s play!
+          </motion.button>
+        </div>
+      ) : finished ? (
         <AllDone color={COLOR} onAgain={restart} />
       ) : (
         <div className="flex flex-col items-center gap-6">

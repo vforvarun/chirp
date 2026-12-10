@@ -1,6 +1,8 @@
 // Everything Chirpy says. The recording script (scripts/phrases.ts) enumerates these so each one
 // has a natural pre-recorded clip; anything missing falls back to the device voice.
 import { wordOf } from './words'
+import { STEPS, hereIs } from './soundSteps'
+import { SCENES as PIC_SCENES, partsFor, sentenceFor, questionFor, answerWord, FACE_PARTS, PACK_ITEMS, HS, SHOP_ITEMS, SHOP } from './games'
 import { SOUNDS, CONTRASTS, CATEGORIES, ACTIONS, FEELINGS, FEELING_STORIES, WHO, DOING, sentence, WANT, request, RHYME_SETS, CLAP_WORDS, STORIES, BOARD, ANIMAL_SOUNDS, FOLLOW_SETS, COLOURS, SHAPES, SIZE_WORDS, PLACES, PLACE_THINGS } from './kids'
 
 export const SAY = {
@@ -41,17 +43,22 @@ export const SAY = {
   feelingsIntro: 'Tap a face to hear the feeling.',
   stickersIntro: 'Look at all your stickers!',
   readyGo: 'Ready, set, go!',
+  watchMe: 'Watch my mouth.',
+  playTime: 'Five tries! Play time. Pop the balloons!',
+  backToWork: 'Brilliant! Back to practising.',
+  mirror: 'Look in the mirror. Watch your mouth!',
+  getToKnow: 'Let’s meet the words first. Tap each picture.',
+  letsPlay: 'Let’s play!',
 }
 
 export const TILES: Record<string, string> = {
   say: 'Say it!', listen: 'Listen and find', words: 'Word world', follow: 'Follow me', sentences: 'Make a sentence',
-  talk: 'Talk board', stories: 'Story time', voice: 'Voice games', rhymes: 'Rhymes and claps', feelings: 'Feelings', stickers: 'My stickers',
+  picture: 'Picture talk', heshe: 'He or she?', shop: 'Shopping trip', talk: 'Talk board', stories: 'Story time', voice: 'Voice games', rhymes: 'Rhymes and claps', feelings: 'Feelings', stickers: 'My stickers',
 }
 
 // ---- templates ----
 export const T = {
   soundIntro: (name: string) => `This is ${name}.`,
-  phrase: (w: string) => `my ${wordOf(w)}`,
   sentence: (w: string) => `I can see the ${wordOf(w)}.`,
   which: (w: string) => `Which one is ${wordOf(w)}?`,
   find: (w: string) => `Find the ${wordOf(w)}.`,
@@ -76,11 +83,14 @@ export function allPhrases(): string[] {
   Object.values(TILES).forEach(add)
   for (const s of SOUNDS) {
     add(T.soundIntro(s.name))
-    for (const w of [...s.start, ...s.end]) {
+    const st = STEPS[s.id]
+    add(st.kidCue)
+    st.syllables.forEach(add)
+    for (const w of [...s.start, ...s.end]) add(T.startsLike(w))
+    for (const w of [...s.start, ...s.end, ...st.mid]) {
       add(wordOf(w))
-      add(T.phrase(w))
+      add(hereIs(wordOf(w)))
       add(T.sentence(w))
-      add(T.startsLike(w))
     }
   }
   for (const c of CONTRASTS) {
@@ -136,5 +146,24 @@ export function allPhrases(): string[] {
   }
   BOARD.forEach((b) => add(b.word))
   ANIMAL_SOUNDS.forEach((a) => add(T.animal(a.animal, a.sound)))
+  // Picture talk: questions, the growing sentence, and the first answer
+  for (const s of PIC_SCENES)
+    for (const level of [1, 2, 3]) {
+      const parts = partsFor(s, level)
+      add(answerWord(s, 'who'))
+      parts.forEach((p) => add(questionFor(s, p)))
+      for (let k = 2; k <= parts.length; k++) add(sentenceFor(s, parts.slice(0, k)))
+    }
+  // He or she?
+  ;[HS.he, HS.she, HS.heIsBoy, HS.sheIsGirl, HS.his(''), HS.her('')].forEach(add)
+  FACE_PARTS.forEach((p) => [HS.wants, HS.has, HS.heWants, HS.sheWants, HS.heHas, HS.sheHas].forEach((f) => add(f(p.word))))
+  PACK_ITEMS.forEach((p) => [HS.needs, HS.whose, HS.itsHis, HS.itsHer].forEach((f) => add(f(p.word))))
+  // Shopping trip
+  Object.values(SHOP).forEach((v) => typeof v === 'string' && add(v))
+  SHOP_ITEMS.forEach((it) => {
+    add(it.word)
+    add(SHOP.big(it.word))
+    add(SHOP.little(it.word))
+  })
   return [...out]
 }

@@ -12,11 +12,13 @@ export const ACTIVITIES: { id: string; emoji: string; color: string; ages?: stri
   { id: 'listen', emoji: '👂', color: '#3a86ff' },
   { id: 'words', emoji: '📚', color: '#ffbe0b' },
   { id: 'stories', emoji: '📖', color: '#f15bb5' },
+  { id: 'picture', emoji: '🖼️', color: '#ff9f1c' },
+  { id: 'heshe', emoji: '👫', color: '#ef476f' },
+  { id: 'shop', emoji: '🛒', color: '#2ec4b6' },
   { id: 'voice', emoji: '🎤', color: '#fb8500' },
   { id: 'follow', emoji: '👉', color: '#06d6a0' },
-  { id: 'sentences', emoji: '🧩', color: '#9b5de5' },
   { id: 'talk', emoji: '💬', color: '#00bbf9' },
-  { id: 'feelings', emoji: '😊', color: '#ef476f' },
+  { id: 'feelings', emoji: '😊', color: '#9b5de5' },
   { id: 'rhymes', emoji: '🎵', color: '#7cb518' },
 ]
 
@@ -48,7 +50,7 @@ export function Home() {
           </div>
         </div>
 
-        <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-5">
+        <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-6">
           {ACTIVITIES.map((a, i) => (
             <motion.button
               key={a.id}

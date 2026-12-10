@@ -51,6 +51,8 @@ export const CONTRASTS: Contrast[] = [
   { id: 'snake', name: 'Snake at the start', emoji: '🐍', tip: 'For children who drop the s in s-clusters (“nail” for “snail”). Stretch the s when you model it: “sss-nail”.', pairs: [['nail', 'snail'], ['no', 'snow2'], ['top', 'stop']] },
   { id: 'voice', name: 'Quiet or buzzy', emoji: '🐝', tip: 'Pairs that differ only by voicing (p/b, t/d, k/g). Let your child feel your throat buzz on the buzzy one.', pairs: [['pear', 'bear'], ['coat', 'goat'], ['pin', 'bin'], ['cold', 'gold']] },
   { id: 'frontback', name: 'Front or back', emoji: '👅', tip: 'For children who say t/d instead of k/g (“tea” for “key”). The tongue tip works for t; the back of the tongue works for k.', pairs: [['tea', 'key'], ['tub', 'cub']] },
+  { id: 'fp', name: 'Bunny teeth or pop', emoji: '🐰', tip: 'For children who say p or b instead of f (“pish” for “fish”). The f sound is long and windy (bunny teeth on the lip); p and b are short pops.', pairs: [['fox', 'box'], ['phone', 'bone'], ['fork', 'pork']] },
+  { id: 'ssh', name: 'Snake, train or quiet', emoji: '🐍', tip: 'For children whose s sounds like sh or ch (“chun” for “sun”). The snake sound s is made with a smile and teeth together; sh and ch push the lips out.', pairs: [['sip', 'ship'], ['sip', 'chip'], ['sea', 'she'], ['sock', 'shock']] },
   { id: 'stopping', name: 'Long or short sounds', emoji: '💨', tip: 'For children who swap long, windy sounds (s, f) for short, popping ones (t, b). Long sounds can be stretched; short ones can’t.', pairs: [['sea', 'tea'], ['fox', 'box']] },
 ]
 

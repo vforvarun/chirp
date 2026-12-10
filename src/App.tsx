@@ -7,6 +7,9 @@ import { ListenHome, ListenGame } from './pages/play/Listen'
 import { WordsHome, WordsCategory } from './pages/play/Words'
 import { FollowHome, FollowGame } from './pages/play/Follow'
 import { Sentences } from './pages/play/Sentences'
+import { PictureTalk } from './pages/play/PictureTalk'
+import { HeSheHome, HeSheGame } from './pages/play/HeShe'
+import { ShoppingHome, ShoppingGame } from './pages/play/Shopping'
 import { TalkBoard } from './pages/play/TalkBoard'
 import { StoriesHome, StoryReader } from './pages/play/Stories'
 import { VoiceHome, VoiceGame } from './pages/play/Voice'
@@ -38,6 +41,11 @@ export default function App() {
           <Route path="/follow" element={<FollowHome />} />
           <Route path="/follow/:level" element={<FollowGame />} />
           <Route path="/sentences" element={<Sentences />} />
+          <Route path="/picture" element={<PictureTalk />} />
+          <Route path="/heshe" element={<HeSheHome />} />
+          <Route path="/heshe/:id" element={<HeSheGame />} />
+          <Route path="/shop" element={<ShoppingHome />} />
+          <Route path="/shop/:level" element={<ShoppingGame />} />
           <Route path="/talk" element={<TalkBoard />} />
           <Route path="/stories" element={<StoriesHome />} />
           <Route path="/stories/:id" element={<StoryReader />} />
