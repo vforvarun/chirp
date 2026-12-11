@@ -8,6 +8,8 @@ import { SAY } from '../../data/phrases'
 import { say, pickOne } from '../../lib/voice'
 import { useStore } from '../../lib/store'
 import { sfx } from '../../lib/fx'
+import { Picto } from '../../components/Picto'
+import { STORY_PIC } from '../../data/pictoKeys'
 
 const COLOR = '#f15bb5'
 
@@ -21,7 +23,9 @@ export function StoriesHome() {
       <div className="grid grid-cols-2 gap-5 sm:grid-cols-4">
         {STORIES.map((s) => (
           <motion.button key={s.id} whileTap={{ scale: 0.93 }} onClick={() => (say(s.title), nav('/stories/' + s.id))} className="flex flex-col items-center gap-2 rounded-[2rem] p-5 text-white shadow-[0_8px_0_0_rgba(0,0,0,0.15)]" style={{ background: s.color }}>
-            <span className="text-8xl drop-shadow">{s.cover}</span>
+            <span className="h-28 w-28 rounded-[1.6rem] bg-white p-2 sm:h-32 sm:w-32">
+              <Picto k={STORY_PIC[s.id]} fallback={s.cover} />
+            </span>
             <span className="text-center font-display text-xl font-bold leading-tight drop-shadow-sm">{s.title}</span>
           </motion.button>
         ))}
@@ -33,15 +37,26 @@ export function StoriesHome() {
 
 function Scene({ items, bg }: { items: string[]; bg: string }) {
   return (
-    <div className="relative flex h-64 items-end justify-center gap-2 overflow-hidden rounded-[2.5rem] px-6 pb-6 sm:h-80" style={{ background: bg }}>
+    <div className="relative flex h-64 items-center justify-center gap-3 overflow-hidden rounded-[2.5rem] px-4 sm:h-80 sm:gap-5" style={{ background: bg }}>
       {items.map((e, i) => (
-        <motion.span key={i + e} initial={{ y: 60, opacity: 0, scale: 0.5 }} animate={{ y: 0, opacity: 1, scale: 1 }} transition={{ delay: 0.15 + i * 0.25, type: 'spring', bounce: 0.45 }} className="leading-none drop-shadow" style={{ fontSize: i === 0 ? '8rem' : '5rem' }}>
-          <motion.span className="inline-block" animate={{ y: [0, -6, 0] }} transition={{ duration: 2 + i * 0.4, repeat: Infinity }}>
-            {e}
+        <motion.span key={i + e} initial={{ y: 60, opacity: 0, scale: 0.5 }} animate={{ y: 0, opacity: 1, scale: 1 }} transition={{ delay: 0.15 + i * 0.25, type: 'spring', bounce: 0.45 }} className={`block rounded-[1.6rem] bg-white p-2 shadow-md ${i === 0 ? 'h-40 w-40 sm:h-52 sm:w-52' : 'h-28 w-28 sm:h-36 sm:w-36'}`}>
+          <motion.span className="block h-full w-full" animate={{ y: [0, -5, 0] }} transition={{ duration: 2 + i * 0.4, repeat: Infinity }}>
+            <Picto k={e} />
           </motion.span>
         </motion.span>
       ))}
     </div>
+  )
+}
+
+/** The first two pictures of a page, for the first-next-last cards. */
+function Mini({ keys }: { keys: string[] }) {
+  return (
+    <span className="flex gap-1">
+      {keys.slice(0, 2).map((k) => (
+        <Picto key={k} k={k} className="h-14 w-14 sm:h-16 sm:w-16" />
+      ))}
+    </span>
   )
 }
 
@@ -73,14 +88,14 @@ function OrderGame({ story, onDone }: { story: Story; onDone: () => void }) {
       <div className="grid w-full max-w-3xl grid-cols-3 gap-3">
         {['First', 'Next', 'Last'].map((l, i) => (
           <div key={l} className="flex h-36 flex-col items-center justify-center rounded-3xl border-4 border-dashed border-white bg-white/50">
-            {placed[i] !== undefined ? <span className="text-5xl">{story.pages[placed[i]].scene.slice(0, 2).join('')}</span> : <span className="font-display text-xl font-bold text-ink/40">{i + 1}. {l}</span>}
+            {placed[i] !== undefined ? <Mini keys={story.pages[placed[i]].scene} /> : <span className="font-display text-xl font-bold text-ink/40">{i + 1}. {l}</span>}
           </div>
         ))}
       </div>
       <div className="flex flex-wrap justify-center gap-4">
         {cards.map((idx) => (
-          <motion.button key={idx} whileTap={{ scale: 0.9 }} animate={shake === idx ? { x: [0, -8, 8, -4, 0] } : {}} onClick={() => tap(idx)} className={`rounded-3xl bg-white px-6 py-5 text-6xl shadow-[0_6px_0_0_rgba(0,0,0,0.1)] ${placed.includes(idx) ? 'opacity-30' : ''}`}>
-            {story.pages[idx].scene.slice(0, 2).join('')}
+          <motion.button key={idx} whileTap={{ scale: 0.9 }} animate={shake === idx ? { x: [0, -8, 8, -4, 0] } : {}} onClick={() => tap(idx)} className={`rounded-3xl bg-white p-3 shadow-[0_6px_0_0_rgba(0,0,0,0.1)] ${placed.includes(idx) ? 'opacity-30' : ''}`}>
+            <Mini keys={story.pages[idx].scene} />
           </motion.button>
         ))}
       </div>
@@ -152,11 +167,11 @@ export function StoryReader() {
             <SpeakBtn text={page.text} />
             {page.ask && (
               <BigBtn color="#9b5de5" onClick={() => say(page.ask!)} className="!px-5 !py-3 !text-xl">
-                ❓ {page.ask}
+                {page.ask}
               </BigBtn>
             )}
           </div>
-          {page.tip && <div className="mx-auto max-w-2xl rounded-2xl bg-white/70 px-4 py-2 text-center text-sm text-ink/70">💡 Grown-up: {page.tip}</div>}
+          {page.tip && <div className="mx-auto max-w-2xl rounded-2xl bg-white/70 px-4 py-2 text-center text-sm text-ink/70">Grown-up: {page.tip}</div>}
           <div className="flex justify-center gap-1.5">
             {story.pages.map((_, k) => (
               <span key={k} className={`h-2.5 w-2.5 rounded-full ${k === i ? 'bg-ink' : 'bg-ink/20'}`} />

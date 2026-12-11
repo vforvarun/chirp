@@ -25,3 +25,13 @@ npm run build
 Chirpy’s voice is pre-recorded with Kokoro (`scripts/narrate.ts`); re-run it after changing any spoken text.
 
 Deploy: `npm run deploy` publishes `dist/` to the `gh-pages` branch (GitHub Pages).
+
+## Pictures
+
+The pictographic symbols used are the property of the Government of Aragón and have been created by
+Sergio Palao for ARASAAC (https://arasaac.org), which distributes them under a Creative Commons licence
+(BY-NC-SA 4.0). The files in `public/pics/` are those symbols, resized; they stay under that licence.
+Chirp is free and non-commercial.
+
+To change a picture: edit `scripts/picto-overrides.ts` (key → ARASAAC id) and run `npx tsx scripts/pictos.ts`.
+Run with `REVIEW=<folder>` to get contact sheets of every picture for checking.

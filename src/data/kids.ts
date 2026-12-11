@@ -52,7 +52,7 @@ export const CONTRASTS: Contrast[] = [
   { id: 'voice', name: 'Quiet or buzzy', emoji: '🐝', tip: 'Pairs that differ only by voicing (p/b, t/d, k/g). Let your child feel your throat buzz on the buzzy one.', pairs: [['pear', 'bear'], ['coat', 'goat'], ['pin', 'bin'], ['cold', 'gold']] },
   { id: 'frontback', name: 'Front or back', emoji: '👅', tip: 'For children who say t/d instead of k/g (“tea” for “key”). The tongue tip works for t; the back of the tongue works for k.', pairs: [['tea', 'key'], ['tub', 'cub']] },
   { id: 'fp', name: 'Bunny teeth or pop', emoji: '🐰', tip: 'For children who say p or b instead of f (“pish” for “fish”). The f sound is long and windy (bunny teeth on the lip); p and b are short pops.', pairs: [['fox', 'box'], ['phone', 'bone'], ['fork', 'pork']] },
-  { id: 'ssh', name: 'Snake, train or quiet', emoji: '🐍', tip: 'For children whose s sounds like sh or ch (“chun” for “sun”). The snake sound s is made with a smile and teeth together; sh and ch push the lips out.', pairs: [['sip', 'ship'], ['sip', 'chip'], ['sea', 'she'], ['sock', 'shock']] },
+  { id: 'ssh', name: 'Snake, train or quiet', emoji: '🐍', tip: 'For children whose s sounds like sh or ch (“chun” for “sun”). The snake sound s is made with a smile and teeth together; sh and ch push the lips out.', pairs: [['sip', 'ship'], ['sip', 'chip'], ['sea', 'she']] },
   { id: 'stopping', name: 'Long or short sounds', emoji: '💨', tip: 'For children who swap long, windy sounds (s, f) for short, popping ones (t, b). Long sounds can be stretched; short ones can’t.', pairs: [['sea', 'tea'], ['fox', 'box']] },
 ]
 
@@ -83,18 +83,18 @@ export const ACTIONS: Record<string, string> = {
 }
 
 export const FEELINGS: Record<string, string> = {
-  happy: '😀', sad: '😢', angry: '😠', scared: '😨', tired: '😴', surprised: '😮', silly: '🤪', worried: '😟', excited: '🤩', calm: '😌',
+  happy: '😀', sad: '😢', angry: '😠', scared: '😨', tired: '😴', surprised: '😮', worried: '😟', excited: '🤩', calm: '😌',
 }
 /** Little situations for “How does she feel?” */
-export const FEELING_STORIES: { scene: string; text: string; feeling: string }[] = [
-  { scene: '🎂🎁🎈', text: 'It’s her birthday party!', feeling: 'happy' },
-  { scene: '🍦⬇️', text: 'Oh no, his ice cream fell on the ground.', feeling: 'sad' },
-  { scene: '🐕💥🏰', text: 'The dog knocked over her block tower.', feeling: 'angry' },
-  { scene: '⛈️⚡', text: 'There’s a loud thunderstorm.', feeling: 'scared' },
-  { scene: '🌙🛏️', text: 'It’s late at night and he played all day.', feeling: 'tired' },
-  { scene: '🎁❓', text: 'She opens a present she didn’t expect.', feeling: 'surprised' },
-  { scene: '🎢🎡', text: 'They are going to the fun park today!', feeling: 'excited' },
-  { scene: '🏊🌊', text: 'He is about to jump in the deep pool for the first time.', feeling: 'worried' },
+export const FEELING_STORIES: { scene: string[]; text: string; feeling: string }[] = [
+  { scene: ['birthday', 'gift'], text: 'It’s her birthday party!', feeling: 'happy' },
+  { scene: ['ice cream', 'fall'], text: 'Oh no, his ice cream fell on the ground.', feeling: 'sad' },
+  { scene: ['dog', 'tower', 'fall'], text: 'The dog knocked over her block tower.', feeling: 'angry' },
+  { scene: ['thunderstorm'], text: 'There’s a loud thunderstorm.', feeling: 'scared' },
+  { scene: ['moon', 'bed'], text: 'It’s late at night and he played all day.', feeling: 'tired' },
+  { scene: ['gift', 'question'], text: 'She opens a present she didn’t expect.', feeling: 'surprised' },
+  { scene: ['fun park'], text: 'They are going to the fun park today!', feeling: 'excited' },
+  { scene: ['swimming pool'], text: 'He is about to jump in the deep pool for the first time.', feeling: 'worried' },
 ]
 
 // ---------------- Sentences ----------------
@@ -119,7 +119,7 @@ export const CLAP_WORDS: [string, string[]][] = [
 
 // ---------------- Stories ----------------
 export interface StoryPage {
-  scene: string[] // emoji, big to small
+  scene: string[] // picture keys, main thing first
   bg: string
   text: string
   ask?: string // a question for the child
@@ -137,43 +137,43 @@ export const STORIES: Story[] = [
   {
     id: 'spot', title: 'Spot’s Busy Day', cover: '🐶', color: '#ffbe0b', order: [0, 3, 5],
     pages: [
-      { scene: ['🐶', '😴', '🛏️'], bg: '#fff3cc', text: 'This is Spot. Spot is sleeping in his bed.', ask: 'What is Spot doing?', tip: 'Point and wait. If your child says “dog”, add a word: “Sleepy dog!”' },
-      { scene: ['☀️', '🐶', '🥱'], bg: '#ffe8b3', text: 'The sun comes up. Spot wakes up and stretches. Yawn!', ask: 'Can you yawn like Spot?', tip: 'Act it out together — actions help words stick.' },
-      { scene: ['🐶', '🦴', '🥣'], bg: '#ffe0e0', text: 'Spot is hungry. Crunch, crunch! He eats his breakfast.', ask: 'What does Spot eat?', tip: 'Recall question: “What did Spot eat?”' },
-      { scene: ['🐶', '⚽', '🌳'], bg: '#d9f6f3', text: 'Spot runs outside to play with his ball. Kick!', ask: 'What does Spot play with?', tip: 'Open question: “What else could Spot play with?”' },
-      { scene: ['🐶', '💦', '🟫'], bg: '#e1ecff', text: 'Splash! Spot jumps in a muddy puddle. Spot is so dirty!', ask: 'Uh oh! What happened?', tip: 'Distancing: “Have you ever jumped in a puddle?”' },
-      { scene: ['🐶', '🛁', '🧼'], bg: '#ece8ff', text: 'Time for a bath. Scrub, scrub! Now Spot is clean. Good night, Spot!', ask: 'How does Spot feel now?', tip: 'Feelings talk: “Spot is happy and clean!”' },
+      { scene: ['dog', 'bed'], bg: '#fff3cc', text: 'This is Spot. Spot is sleeping in his bed.', ask: 'What is Spot doing?', tip: 'Point and wait. If your child says “dog”, add a word: “Sleepy dog!”' },
+      { scene: ['sun', 'dog', 'yawn'], bg: '#ffe8b3', text: 'The sun comes up. Spot wakes up and stretches. Yawn!', ask: 'Can you yawn like Spot?', tip: 'Act it out together — actions help words stick.' },
+      { scene: ['dog', 'bone', 'bowl'], bg: '#ffe0e0', text: 'Spot is hungry. Crunch, crunch! He eats his breakfast.', ask: 'What does Spot eat?', tip: 'Recall question: “What did Spot eat?”' },
+      { scene: ['dog', 'ball', 'tree'], bg: '#d9f6f3', text: 'Spot runs outside to play with his ball. Kick!', ask: 'What does Spot play with?', tip: 'Open question: “What else could Spot play with?”' },
+      { scene: ['dog', 'puddle', 'dirty'], bg: '#e1ecff', text: 'Splash! Spot jumps in a muddy puddle. Spot is so dirty!', ask: 'Uh oh! What happened?', tip: 'Distancing: “Have you ever jumped in a puddle?”' },
+      { scene: ['dog', 'bath', 'soap'], bg: '#ece8ff', text: 'Time for a bath. Scrub, scrub! Now Spot is clean. Good night, Spot!', ask: 'How does Spot feel now?', tip: 'Feelings talk: “Spot is happy and clean!”' },
     ],
   },
   {
     id: 'teddy', title: 'Where Is Teddy?', cover: '🧸', color: '#9b5de5', order: [0, 2, 5],
     pages: [
-      { scene: ['👧', '❓', '🧸'], bg: '#fde4f3', text: 'Mia can’t find her teddy. Where is Teddy?', ask: 'Where could Teddy be?', tip: 'Wait for a guess. Any guess is a great turn!' },
-      { scene: ['🛏️', '👀', '⬇️'], bg: '#ece8ff', text: 'Is Teddy under the bed? No! Just a sock.', ask: 'Is Teddy under the bed?', tip: 'Stress the little words: “UNDER the bed.”' },
-      { scene: ['📦', '👀', '🧦'], bg: '#fff3cc', text: 'Is Teddy in the box? No! Just some blocks.', ask: 'Is Teddy in the box?', tip: 'Let your child “answer” with a head shake or “no”.' },
-      { scene: ['🚪', '👀', '🐱'], bg: '#d9f6f3', text: 'Is Teddy behind the door? No! It’s the cat. Meow!', ask: 'Who is behind the door?', tip: 'Make the cat sound together — sounds count as talking.' },
-      { scene: ['🛁', '👀', '🧸'], bg: '#e1ecff', text: 'Is Teddy in the bath? Yes! There he is!', ask: 'Where was Teddy?', tip: 'Celebrate and repeat: “IN the bath!”' },
-      { scene: ['👧', '🤗', '🧸'], bg: '#fde4f3', text: 'Mia gives Teddy a big hug. Found you, Teddy!', ask: 'Can you give a big hug?', tip: 'Retell together: “First under the bed, then…”' },
+      { scene: ['girl', 'look for', 'teddy'], bg: '#fde4f3', text: 'Mia can’t find her teddy. Where is Teddy?', ask: 'Where could Teddy be?', tip: 'Wait for a guess. Any guess is a great turn!' },
+      { scene: ['bed', 'under', 'sock'], bg: '#ece8ff', text: 'Is Teddy under the bed? No! Just a sock.', ask: 'Is Teddy under the bed?', tip: 'Stress the little words: “UNDER the bed.”' },
+      { scene: ['box', 'blocks'], bg: '#fff3cc', text: 'Is Teddy in the box? No! Just some blocks.', ask: 'Is Teddy in the box?', tip: 'Let your child “answer” with a head shake or “no”.' },
+      { scene: ['door', 'behind', 'cat'], bg: '#d9f6f3', text: 'Is Teddy behind the door? No! It’s the cat. Meow!', ask: 'Who is behind the door?', tip: 'Make the cat sound together — sounds count as talking.' },
+      { scene: ['bath', 'teddy'], bg: '#e1ecff', text: 'Is Teddy in the bath? Yes! There he is!', ask: 'Where was Teddy?', tip: 'Celebrate and repeat: “IN the bath!”' },
+      { scene: ['girl', 'act:hugging', 'teddy'], bg: '#fde4f3', text: 'Mia gives Teddy a big hug. Found you, Teddy!', ask: 'Can you give a big hug?', tip: 'Retell together: “First under the bed, then…”' },
     ],
   },
   {
     id: 'seed', title: 'The Little Seed', cover: '🌱', color: '#7cb518', order: [0, 2, 4],
     pages: [
-      { scene: ['🌰', '🟫'], bg: '#f3ead8', text: 'A little seed goes into the soil.', ask: 'What is this?', tip: 'Name it, then wait: “A seed!”' },
-      { scene: ['🌧️', '💧', '🌰'], bg: '#e1ecff', text: 'Drip, drop. The rain gives the seed a drink.', ask: 'What is falling down?', tip: 'Sound words are great first words: “drip, drop!”' },
-      { scene: ['☀️', '🌱'], bg: '#fff3cc', text: 'The sun shines. A tiny green shoot pops up!', ask: 'What do plants need?', tip: 'Wh-question: “What helps the seed grow?”' },
-      { scene: ['🌿', '🌱', '⬆️'], bg: '#d9f6f3', text: 'It grows taller, and taller, and taller.', ask: 'Can you grow tall like the plant?', tip: 'Stretch up together and say “taller!”' },
-      { scene: ['🌻', '🐝'], bg: '#fff3cc', text: 'Now it’s a big sunflower. A bee comes to say hello. Buzz!', ask: 'Who came to visit?', tip: 'Recall: “What was it at the start?”' },
+      { scene: ['seed', 'soil'], bg: '#f3ead8', text: 'A little seed goes into the soil.', ask: 'What is this?', tip: 'Name it, then wait: “A seed!”' },
+      { scene: ['rain', 'seed'], bg: '#e1ecff', text: 'Drip, drop. The rain gives the seed a drink.', ask: 'What is falling down?', tip: 'Sound words are great first words: “drip, drop!”' },
+      { scene: ['sun', 'sprout'], bg: '#fff3cc', text: 'The sun shines. A tiny green shoot pops up!', ask: 'What do plants need?', tip: 'Wh-question: “What helps the seed grow?”' },
+      { scene: ['plant', 'grow'], bg: '#d9f6f3', text: 'It grows taller, and taller, and taller.', ask: 'Can you grow tall like the plant?', tip: 'Stretch up together and say “taller!”' },
+      { scene: ['sunflower', 'bee'], bg: '#fff3cc', text: 'Now it’s a big sunflower. A bee comes to say hello. Buzz!', ask: 'Who came to visit?', tip: 'Recall: “What was it at the start?”' },
     ],
   },
   {
     id: 'party', title: 'Happy Birthday, Leo!', cover: '🎂', color: '#ff6b6b', order: [1, 3, 4],
     pages: [
-      { scene: ['👦', '🎈', '🎉'], bg: '#ffe5e5', text: 'Today is Leo’s birthday. He is so excited!', ask: 'How does Leo feel?', tip: 'Feeling words: show an excited face together.' },
-      { scene: ['🧒', '👧', '🎁'], bg: '#fde4f3', text: 'Knock, knock! His friends come to the party with presents.', ask: 'What did his friends bring?', tip: 'Wait at the door: let your child say “knock, knock!”' },
-      { scene: ['🎁', '🚂', '😮'], bg: '#e1ecff', text: 'Leo opens a present. Wow, a train! Choo choo!', ask: 'What is inside the present?', tip: 'Expand: if they say “train”, say “a red train!”' },
-      { scene: ['🎂', '🕯️', '🎶'], bg: '#fff3cc', text: 'Everyone sings Happy Birthday. Leo blows out the candles. Whoosh!', ask: 'Can you blow out the candles?', tip: 'Sing together — songs are wonderful for talking.' },
-      { scene: ['👦', '🍰', '😋'], bg: '#d9f6f3', text: 'Yum! Everyone eats a piece of cake. Thank you for coming!', ask: 'What do we say to friends?', tip: 'Practise “thank you” and “bye-bye”.' },
+      { scene: ['boy', 'balloon', 'party'], bg: '#ffe5e5', text: 'Today is Leo’s birthday. He is so excited!', ask: 'How does Leo feel?', tip: 'Feeling words: show an excited face together.' },
+      { scene: ['friend', 'gift'], bg: '#fde4f3', text: 'Knock, knock! His friends come to the party with presents.', ask: 'What did his friends bring?', tip: 'Wait at the door: let your child say “knock, knock!”' },
+      { scene: ['gift', 'train', 'feel:surprised'], bg: '#e1ecff', text: 'Leo opens a present. Wow, a train! Choo choo!', ask: 'What is inside the present?', tip: 'Expand: if they say “train”, say “a red train!”' },
+      { scene: ['cake', 'candle', 'act:singing'], bg: '#fff3cc', text: 'Everyone sings Happy Birthday. Leo blows out the candles. Whoosh!', ask: 'Can you blow out the candles?', tip: 'Sing together — songs are wonderful for talking.' },
+      { scene: ['boy', 'cake', 'act:eating'], bg: '#d9f6f3', text: 'Yum! Everyone eats a piece of cake. Thank you for coming!', ask: 'What do we say to friends?', tip: 'Practise “thank you” and “bye-bye”.' },
     ],
   },
 ]

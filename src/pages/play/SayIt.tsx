@@ -3,6 +3,8 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { motion, AnimatePresence } from 'motion/react'
 import { Mic, Square } from 'lucide-react'
 import { STEPS, hereIs } from '../../data/soundSteps'
+import { CUE_PIC } from '../../data/pictoKeys'
+import { Picto } from '../../components/Picto'
 import { KidShell, Pic, SpeakBtn, AllDone, shuffle } from '../../components/kid'
 import { SOUNDS, type Sound } from '../../data/kids'
 import { SAY, T } from '../../data/phrases'
@@ -26,7 +28,9 @@ function SoundCard({ s, star }: { s: Sound; star?: boolean }) {
       className="relative flex flex-col items-center rounded-[1.8rem] bg-white p-3 shadow-[0_6px_0_0_rgba(0,0,0,0.1)]"
     >
       {star && <span className="absolute -right-1 -top-2 text-2xl">⭐</span>}
-      <span className="text-4xl">{s.emoji}</span>
+      <span className="h-16 w-16">
+        <Picto k={CUE_PIC[s.id]} fallback={s.emoji} />
+      </span>
       <span className="font-display text-4xl font-bold" style={{ color: s.color }}>
         {s.label}
       </span>
@@ -101,7 +105,9 @@ export function RecordButton({ onDone }: { onDone: (url: string | null) => void 
       <AnimatePresence>
         {rec && quiet && (
           <motion.div initial={{ scale: 0.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ opacity: 0 }} className="rounded-full bg-sun px-4 py-1.5 font-display text-lg font-bold text-ink shadow-sm">
-            📣 Big voice!
+            <span className="inline-flex items-center gap-2">
+              <Picto k="tile:voice" fallback="📣" className="h-9 w-9 rounded-full bg-white" /> Big voice!
+            </span>
           </motion.div>
         )}
       </AnimatePresence>
@@ -113,12 +119,12 @@ export function RecordButton({ onDone }: { onDone: (url: string | null) => void 
 // ---------- practice ladder ----------
 type Level = 'sound' | 'syllable' | 'word' | 'phrase' | 'sentence'
 type Pos = 'start' | 'middle' | 'end'
-const LEVELS: { id: Level; icon: string; label: string }[] = [
-  { id: 'sound', icon: '🔈', label: 'Sound' },
-  { id: 'syllable', icon: '🎵', label: 'Bits' },
-  { id: 'word', icon: '🖼️', label: 'Words' },
-  { id: 'phrase', icon: '👉', label: 'Here is…' },
-  { id: 'sentence', icon: '💬', label: 'Sentences' },
+const LEVELS: { id: Level; label: string }[] = [
+  { id: 'sound', label: '1 · Sound' },
+  { id: 'syllable', label: '2 · Bits' },
+  { id: 'word', label: '3 · Words' },
+  { id: 'phrase', label: '4 · Here is…' },
+  { id: 'sentence', label: '5 · Sentences' },
 ]
 const TRIES = 5 // tries before a play break (“5 then a turn”)
 
@@ -146,7 +152,7 @@ function MirrorView({ onClose }: { onClose: () => void }) {
     <motion.div initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="relative">
       <div className="grid h-56 w-56 place-items-center overflow-hidden rounded-[2rem] border-8 border-white bg-ink/80 shadow-[0_8px_0_0_rgba(0,0,0,0.12)] sm:h-64 sm:w-64">
         {err ? (
-          <div className="p-4 text-center text-sm font-semibold text-white">Ask a grown-up to let Chirp use the camera — or use a real mirror! 🪞</div>
+          <div className="p-4 text-center text-sm font-semibold text-white">Ask a grown-up to let Chirp use the camera — or use a real mirror!</div>
         ) : (
           <video ref={ref} autoPlay playsInline muted className="h-full w-full object-cover" style={{ transform: 'scaleX(-1)' }} />
         )}
@@ -167,9 +173,11 @@ function RaceTrack({ tries }: { tries: number }) {
       {Array.from({ length: TRIES }, (_, k) => (
         <div key={k} className={`absolute top-1/2 h-3 w-3 -translate-y-1/2 rounded-full ${k < at ? 'bg-mint' : 'bg-ink/15'}`} style={{ left: `calc(${(k / TRIES) * 82 + 6}% + 6px)` }} />
       ))}
-      <span className="absolute right-3 top-1/2 -translate-y-1/2 text-3xl">🏁</span>
-      <motion.span className="absolute top-1/2 text-4xl" style={{ y: '-50%', scaleX: -1 }} animate={{ left: `${4 + (at / TRIES) * 80}%` }} transition={{ type: 'spring', stiffness: 120, damping: 14 }}>
-        🏎️
+      <span className="absolute right-2 top-1/2 h-11 w-11 -translate-y-1/2">
+        <Picto k="finish" fallback="🏁" />
+      </span>
+      <motion.span className="absolute top-1/2 h-12 w-16" style={{ y: '-50%' }} animate={{ left: `${2 + (at / TRIES) * 78}%` }} transition={{ type: 'spring', stiffness: 120, damping: 14 }}>
+        <Picto k="racing car" fallback="🏎️" />
       </motion.span>
     </div>
   )
@@ -189,7 +197,7 @@ function BalloonBreak({ onDone }: { onDone: () => void }) {
   }, [all])
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="fixed inset-0 z-40 overflow-hidden bg-gradient-to-b from-sky to-[#8ecae6]">
-      <div className="absolute inset-x-0 top-6 text-center font-display text-3xl font-bold text-white drop-shadow">🎈 Pop the balloons! 🎈</div>
+      <div className="absolute inset-x-0 top-6 text-center font-display text-3xl font-bold text-white drop-shadow">Pop the balloons!</div>
       {balloons.map((b, k) =>
         popped.includes(k) ? (
           <motion.span key={k} initial={{ scale: 1, opacity: 1 }} animate={{ scale: 2.2, opacity: 0 }} className="pointer-events-none absolute text-6xl" style={{ left: `${b.x}%`, top: '45%' }}>
@@ -218,7 +226,7 @@ function BalloonBreak({ onDone }: { onDone: () => void }) {
       {all && (
         <div className="absolute inset-x-0 bottom-10 flex justify-center">
           <motion.button initial={{ scale: 0 }} animate={{ scale: 1 }} whileTap={{ scale: 0.92 }} onClick={onDone} className="rounded-full bg-white px-8 py-4 font-display text-3xl font-bold text-ink shadow-[0_6px_0_0_rgba(0,0,0,0.15)]">
-            🏎️ Back to practising!
+            Back to practising!
           </motion.button>
         </div>
       )}
@@ -327,7 +335,7 @@ export function SayPractice() {
       <div className="flex flex-wrap justify-center gap-1.5 rounded-full bg-white/60 p-1.5">
         {levels.map((l) => (
           <button key={l.id} onClick={() => pick(l.id)} className={`rounded-full px-3 py-2 font-display text-base font-bold sm:px-4 sm:text-lg ${level === l.id ? 'bg-violet text-white shadow' : ''}`}>
-            {l.icon} {l.label}
+            {l.label}
           </button>
         ))}
       </div>
@@ -345,12 +353,12 @@ export function SayPractice() {
 
   const mirrorBtn = (
     <motion.button whileTap={{ scale: 0.9 }} onClick={() => (setMirror(!mirror), !mirror && say(SAY.mirror))} className={`grid h-14 w-14 place-items-center rounded-full text-3xl shadow-[0_5px_0_0_rgba(0,0,0,0.12)] ${mirror ? 'bg-sun' : 'bg-white'}`} aria-label="Mirror">
-      🪞
+      <Picto k="mirror" fallback="🪞" className="h-10 w-10" />
     </motion.button>
   )
 
   return (
-    <KidShell title={`${st.cueEmoji} ${s.label} · ${st.cueName}`} color={s.color} mood={phase === 'turn' ? 'listen' : mood} back="/say" right={mirrorBtn}>
+    <KidShell title={`${s.label} · ${st.cueName}`} color={s.color} mood={phase === 'turn' ? 'listen' : mood} back="/say" right={mirrorBtn}>
       {breakTime && <BalloonBreak onDone={endBreak} />}
       {chooser}
       {i >= total ? (
@@ -365,7 +373,9 @@ export function SayPractice() {
                   <Pic w={w} size="xl" speak={false} label={false} onClick={() => say(textFor(w))} />
                 ) : (
                   <motion.button whileTap={{ scale: 0.94 }} onClick={() => say(modelLine(w).slice(1), 400)} className="flex h-56 w-56 flex-col items-center justify-center gap-1 rounded-[2rem] bg-white shadow-[0_8px_0_0_rgba(0,0,0,0.1)] sm:h-64 sm:w-64">
-                    <span className="text-[6.5rem] leading-none">{st.cueEmoji}</span>
+                    <span className="h-36 w-36 sm:h-40 sm:w-40">
+                      <Picto k={CUE_PIC[s.id]} fallback={st.cueEmoji} />
+                    </span>
                     <span className="font-display text-xl font-bold text-ink/70">{st.cueName}</span>
                   </motion.button>
                 )}
@@ -382,7 +392,7 @@ export function SayPractice() {
             {phase === 'turn' && <RecordButton onDone={afterRecord} />}
             {clip && phase === 'rate' && (
               <motion.button whileTap={{ scale: 0.9 }} onClick={() => playUrl(clip)} className="grid h-16 w-16 place-items-center rounded-full bg-white text-3xl shadow-[0_5px_0_0_rgba(0,0,0,0.12)]" aria-label="Hear me again">
-                🙉
+                <Picto k="tile:listen" fallback="🙉" className="h-11 w-11" />
               </motion.button>
             )}
           </div>
@@ -391,13 +401,13 @@ export function SayPractice() {
               <div className="mb-3 text-sm font-semibold uppercase tracking-wide text-ink-soft">Grown-up: how did it sound?</div>
               <div className="grid grid-cols-3 gap-3">
                 <button onClick={() => rate('great')} className="rounded-2xl bg-mint py-3 font-display text-xl font-bold text-white shadow-[0_5px_0_0_var(--color-mint-deep)]">
-                  ⭐ Great
+                  Great
                 </button>
                 <button onClick={() => rate('close')} className="rounded-2xl bg-sun py-3 font-display text-xl font-bold text-ink shadow-[0_5px_0_0_#d99c00]">
-                  👍 Close
+                  Close
                 </button>
                 <button onClick={() => rate('again')} className="rounded-2xl bg-sky py-3 font-display text-xl font-bold text-white shadow-[0_5px_0_0_#1f5fd1]">
-                  🔁 Again
+                  Again
                 </button>
               </div>
               <div className="mt-2 text-xs text-ink-soft">Praise the try. If it wasn’t quite right, just say it back clearly — no need to say “wrong”. Every try moves the race car; after {TRIES} tries there’s a play break.</div>

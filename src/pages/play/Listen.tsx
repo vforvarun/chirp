@@ -8,6 +8,7 @@ import { wordOf, pic } from '../../data/words'
 import { say, pickOne } from '../../lib/voice'
 import { useStore } from '../../lib/store'
 import { sfx } from '../../lib/fx'
+import { Picto } from '../../components/Picto'
 
 const COLOR = '#3a86ff'
 
@@ -18,16 +19,22 @@ export function ListenHome() {
       <p className="mb-4 text-center font-display text-xl text-ink/70">Listen carefully — the words sound nearly the same!</p>
       <div className="grid gap-4 sm:grid-cols-2">
         <motion.button whileTap={{ scale: 0.95 }} onClick={() => nav('/listen/all')} className="flex items-center gap-4 rounded-[2rem] bg-white p-5 text-left shadow-[0_6px_0_0_rgba(0,0,0,0.1)] sm:col-span-2">
-          <span className="text-5xl">🎲</span>
+          <span className="flex">
+            <Picto k="dice" className="h-14 w-14" />
+          </span>
           <span className="font-display text-2xl font-bold">Mix them all!</span>
         </motion.button>
         {CONTRASTS.map((c) => (
           <motion.button key={c.id} whileTap={{ scale: 0.95 }} onClick={() => (say(c.name), nav('/listen/' + c.id))} className="rounded-[2rem] bg-white p-5 text-left shadow-[0_6px_0_0_rgba(0,0,0,0.1)]">
-            <div className="flex items-center gap-3">
-              <span className="text-4xl">{c.emoji}</span>
-              <span className="font-display text-2xl font-bold">{c.name}</span>
+            <span className="font-display text-2xl font-bold">{c.name}</span>
+            <div className="mt-2 flex flex-wrap gap-3">
+              {c.pairs.slice(0, 3).map(([a, b]) => (
+                <span key={a + b} className="flex gap-1 rounded-2xl bg-cream p-1.5">
+                  <Picto k={a} fallback={pic(a)} className="h-12 w-12" />
+                  <Picto k={b} fallback={pic(b)} className="h-12 w-12" />
+                </span>
+              ))}
             </div>
-            <div className="mt-2 text-3xl tracking-wider">{c.pairs.slice(0, 3).map(([a, b]) => `${pic(a)}${pic(b)}`).join('  ')}</div>
             <div className="mt-2 text-xs text-ink-soft">For grown-ups: {c.tip}</div>
           </motion.button>
         ))}
@@ -86,7 +93,7 @@ export function ListenGame() {
     <KidShell title="Listen and find" color={COLOR} mood={mood} back="/listen">
       {!ready ? (
         <div className="flex flex-col items-center gap-5">
-          <div className="font-display text-2xl font-bold text-ink/70">👂 Meet the words</div>
+          <div className="font-display text-2xl font-bold text-ink/70">Meet the words</div>
           <div className="flex flex-col gap-4">
             {groups[0].pairs.map(([a, b]) => (
               <div key={a + b} className="flex items-center justify-center gap-4 rounded-[2rem] bg-white/60 p-3">

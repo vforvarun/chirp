@@ -8,12 +8,13 @@ import { pic } from '../../data/words'
 import { say, pickOne } from '../../lib/voice'
 import { useStore } from '../../lib/store'
 import { sfx } from '../../lib/fx'
+import { Picto } from '../../components/Picto'
 
 const COLOR = '#7cb518'
 const GAMES = [
-  { id: 'rhyme', name: 'Rhyme time', emoji: '🎵', hint: 'Find words that sound the same at the end' },
-  { id: 'clap', name: 'Clap it', emoji: '👏', hint: 'Clap the beats in a word' },
-  { id: 'start', name: 'Same start', emoji: '🔤', hint: 'Find words that start the same' },
+  { id: 'rhyme', k: 'rhyme', name: 'Rhyme time', emoji: '🎵', hint: 'Find words that sound the same at the end' },
+  { id: 'clap', k: 'act:clapping', name: 'Clap it', emoji: '👏', hint: 'Clap the beats in a word' },
+  { id: 'start', k: 'letters', name: 'Same start', emoji: '🔤', hint: 'Find words that start the same' },
 ]
 
 export function RhymesHome() {
@@ -23,7 +24,7 @@ export function RhymesHome() {
       <div className="grid gap-4 sm:grid-cols-3">
         {GAMES.map((g) => (
           <motion.button key={g.id} whileTap={{ scale: 0.95 }} onClick={() => nav('/rhymes/' + g.id)} className="flex flex-col items-center gap-2 rounded-[2rem] bg-white p-6 text-center shadow-[0_6px_0_0_rgba(0,0,0,0.1)]">
-            <span className="text-7xl">{g.emoji}</span>
+            <Picto k={g.k} fallback={g.emoji} className="h-24 w-24" />
             <span className="font-display text-2xl font-bold">{g.name}</span>
             <span className="text-sm text-ink-soft">{g.hint}</span>
           </motion.button>
@@ -105,7 +106,11 @@ function ClapGame() {
       <div className="flex flex-wrap justify-center gap-3">
         {[1, 2, 3, 4].map((n) => (
           <motion.button key={n} whileTap={{ scale: 0.9 }} onClick={() => choose(n)} className={`rounded-[1.6rem] bg-white px-4 py-3 text-3xl shadow-[0_6px_0_0_rgba(0,0,0,0.1)] ${answer === n ? (n === parts.length ? 'ring-8 ring-mint' : 'ring-8 ring-coral/60') : ''}`}>
-            {'👏'.repeat(n)}
+            <span className="flex justify-center">
+              {Array.from({ length: n }, (_, j) => (
+                <Picto key={j} k="act:clapping" fallback="👏" className="h-10 w-10" />
+              ))}
+            </span>
             <div className="font-display text-xl font-bold">{n}</div>
           </motion.button>
         ))}
@@ -145,7 +150,7 @@ function ChooseGame({ id }: { id: string }) {
     <div className="flex flex-col items-center gap-5">
       <Stars total={total} done={stars} />
       <div className="flex items-center gap-4 rounded-[2rem] bg-white/70 px-5 py-3">
-        <span className="text-7xl">{pic(q.target)}</span>
+        <Picto k={q.target} fallback={pic(q.target)} className="h-24 w-24" />
         <SpeakBtn text={q.prompt} />
       </div>
       <div className="flex flex-wrap justify-center gap-5">
@@ -161,7 +166,7 @@ export function RhymeGame() {
   const { id = 'rhyme' } = useParams()
   const g = GAMES.find((x) => x.id === id)!
   return (
-    <KidShell title={`${g.emoji} ${g.name}`} color={COLOR} back="/rhymes">
+    <KidShell title={g.name} color={COLOR} back="/rhymes">
       {id === 'clap' ? <ClapGame /> : <ChooseGame id={id} />}
     </KidShell>
   )

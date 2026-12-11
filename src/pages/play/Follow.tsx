@@ -8,14 +8,15 @@ import { pic } from '../../data/words'
 import { say, pickOne } from '../../lib/voice'
 import { useStore } from '../../lib/store'
 import { sfx } from '../../lib/fx'
+import { Picto, pictoUrl } from '../../components/Picto'
 
 const COLOR = '#06d6a0'
 const LEVELS = [
-  { id: '1', name: 'Touch it', emoji: '👆', hint: 'One-step instructions' },
-  { id: '2', name: 'Colours & shapes', emoji: '🔴', hint: 'Listening for two details' },
-  { id: '3', name: 'Big & little', emoji: '🐘', hint: 'Size words' },
-  { id: '4', name: 'Two steps', emoji: '✌️', hint: 'Remembering two things in order' },
-  { id: '5', name: 'Where is it?', emoji: '📦', hint: 'In, on, under, next to' },
+  { id: '1', k: 'tile:follow', name: 'Touch it', emoji: '👆', hint: 'One-step instructions' },
+  { id: '2', k: 'colours', name: 'Colours & shapes', emoji: '🔴', hint: 'Listening for two details' },
+  { id: '3', k: 'board:big', name: 'Big & little', emoji: '🐘', hint: 'Size words' },
+  { id: '4', k: 'two', name: 'Two steps', emoji: '✌️', hint: 'Remembering two things in order' },
+  { id: '5', k: 'box', name: 'Where is it?', emoji: '📦', hint: 'In, on, under, next to' },
 ]
 const HEX: Record<string, string> = { red: '#ef476f', blue: '#3a86ff', yellow: '#ffd166', green: '#06d6a0' }
 
@@ -26,8 +27,8 @@ export function FollowHome() {
       <div className="grid gap-4 sm:grid-cols-2">
         {LEVELS.map((l) => (
           <motion.button key={l.id} whileTap={{ scale: 0.95 }} onClick={() => nav('/follow/' + l.id)} className="flex items-center gap-4 rounded-[2rem] bg-white p-5 text-left shadow-[0_6px_0_0_rgba(0,0,0,0.1)]">
-            <span className="grid h-16 w-16 place-items-center rounded-2xl text-4xl" style={{ background: '#d9f6f3' }}>
-              {l.emoji}
+            <span className="grid h-20 w-20 shrink-0 place-items-center rounded-2xl bg-white p-1 ring-4 ring-[#d9f6f3]">
+              <Picto k={l.k} fallback={l.emoji} />
             </span>
             <span>
               <span className="block font-display text-2xl font-bold">{l.name}</span>
@@ -63,7 +64,11 @@ function BoxScene({ thing, place }: { thing: string; place: string }) {
       <path d="M22 48 L10 36 M78 48 L90 36" stroke="#8a5a2b" strokeWidth={3} />
     </g>
   )
-  const animal = (
+  const sz = place === 'in' ? 40 : 34
+  const url = pictoUrl(thing)
+  const animal = url ? (
+    <image href={url} x={p.x - sz / 2} y={p.y - sz / 2} width={sz} height={sz} />
+  ) : (
     <text x={p.x} y={p.y} fontSize={place === 'in' ? 34 : 30} textAnchor="middle" dominantBaseline="middle">
       {e}
     </text>
@@ -111,7 +116,7 @@ function makeRound(level: string): Round {
     const opts = shuffle([`big ${a}`, `little ${a}`, `big ${b}`, `little ${b}`])
     const t = pickOne(opts)
     const [sz, w] = [t.split(' ')[0], t.split(' ').slice(1).join(' ')]
-    return { prompt: [T.size(sz === 'big', w)], options: opts.map((k) => ({ key: k, node: <span className={k.startsWith('big') ? 'text-8xl' : 'text-4xl'}>{pic(k.split(' ').slice(1).join(' '))}</span> })), answer: [t] }
+    return { prompt: [T.size(sz === 'big', w)], options: opts.map((k) => ({ key: k, node: <Picto k={k.split(' ').slice(1).join(' ')} fallback={pic(k.split(' ').slice(1).join(' '))} className={k.startsWith('big') ? 'h-36 w-36' : 'h-14 w-14'} /> })), answer: [t] }
   }
   if (level === '5') {
     const thing = pickOne(PLACE_THINGS)
@@ -124,10 +129,10 @@ function makeRound(level: string): Round {
   const opts = sample(set.words, 4)
   if (level === '4') {
     const [a, b] = sample(opts, 2)
-    return { prompt: [T.touch(a), T.then(b)], options: opts.map((k) => ({ key: k, node: <span className="text-7xl">{pic(k)}</span> })), answer: [a, b] }
+    return { prompt: [T.touch(a), T.then(b)], options: opts.map((k) => ({ key: k, node: <Picto k={k} fallback={pic(k)} className="h-28 w-28" /> })), answer: [a, b] }
   }
   const t = pickOne(opts)
-  return { prompt: [T.touch(t)], options: opts.map((k) => ({ key: k, node: <span className="text-7xl">{pic(k)}</span> })), answer: [t] }
+  return { prompt: [T.touch(t)], options: opts.map((k) => ({ key: k, node: <Picto k={k} fallback={pic(k)} className="h-28 w-28" /> })), answer: [t] }
 }
 
 export function FollowGame() {

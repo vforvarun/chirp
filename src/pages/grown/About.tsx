@@ -44,7 +44,11 @@ export function AboutPage() {
             </li>
           ))}
         </ul>
-        <p className="mt-4 text-xs text-ink-soft">Pictures use your device’s emoji. Chirpy’s voice is generated with the open-source Kokoro text-to-speech model.</p>
+        <p className="mt-4 text-xs text-ink-soft">
+          Pictures: the pictographic symbols used are the property of the Government of Aragón and have been created by Sergio Palao for{' '}
+          <a className="underline" href="https://arasaac.org" target="_blank" rel="noreferrer">ARASAAC</a>, which distributes them under a{' '}
+          <a className="underline" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noreferrer">Creative Commons BY-NC-SA licence</a>. Chirpy’s voice is generated with the open-source Kokoro text-to-speech model.
+        </p>
       </Card>
     </Page>
   )

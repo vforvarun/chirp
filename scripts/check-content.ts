@@ -4,6 +4,10 @@ import { SOUNDS, CONTRASTS, CATEGORIES, WHO, WANT, RHYME_SETS, CLAP_WORDS, STORI
 import { STRATEGIES, ROUTINES } from '../src/data/grownups'
 import { allPhrases } from '../src/data/phrases'
 import { STEPS } from '../src/data/soundSteps'
+import PICTOS from '../src/data/pictos.json'
+import { CUE_PIC, CATEGORY_PIC, STORY_PIC } from '../src/data/pictoKeys'
+import { ACTIONS, FEELINGS, FEELING_STORIES, BOARD } from '../src/data/kids'
+import { ACTIVITIES } from '../src/pages/Home'
 import { SCENES as PIC_SCENES, FACE_PARTS, PACK_ITEMS, SHOP_ITEMS, VERB_ICON, PLACES, WHO_INFO } from '../src/data/games'
 
 let problems = 0
@@ -38,6 +42,21 @@ STORIES.forEach((s) => {
   if (s.order[0] > s.order[1] || s.order[1] > s.order[2]) bad(`story ${s.id}: order must be ascending`)
 })
 ROUTINES.forEach((r) => r.strategies.forEach((id) => !STRATEGIES.find((s) => s.id === id) && bad(`routine ${r.id}: unknown strategy ${id}`)))
+// every picture the app shows must have an ARASAAC pictogram (scripts/pictos.ts)
+const P = PICTOS as Record<string, number>
+const needP = (k: string, where: string) => !P[k] && bad(`${where}: no ARASAAC picture for "${k}" — run scripts/pictos.ts`)
+Object.keys(PIC).forEach((k) => needP(k, 'word'))
+Object.keys(ACTIONS).forEach((a) => needP('act:' + a, 'action'))
+Object.keys(VERB_ICON).forEach((a) => needP('act:' + a, 'picture talk'))
+Object.keys(FEELINGS).forEach((f) => needP('feel:' + f, 'feeling'))
+Object.keys(PLACES).forEach((p) => needP('place:' + p, 'place'))
+BOARD.forEach((b) => needP('board:' + b.word, 'talk board'))
+ACTIVITIES.forEach((a) => needP('tile:' + a.id, 'home tile'))
+;[...Object.values(CUE_PIC), ...Object.values(CATEGORY_PIC), ...Object.values(STORY_PIC), 'finish', 'racing car', 'mirror', 'shopping list'].forEach((k) => needP(k, 'menu'))
+STORIES.forEach((s) => s.pages.forEach((pg) => pg.scene.forEach((k) => needP(k, `story ${s.id}`))))
+FEELING_STORIES.forEach((s) => s.scene.forEach((k) => needP(k, 'feeling story')))
+;[...PACK_ITEMS, ...SHOP_ITEMS, ...FACE_PARTS.filter((f) => !['eyes', 'nose', 'mouth', 'ears'].includes(f.slot))].forEach((it) => needP(it.word, 'game item'))
+PIC_SCENES.forEach((s) => s.what && needP(s.what.word, `scene ${s.id}`))
 // emoji newer than Unicode 13 may not render on Windows 10 / older iPads
 const tooNew = /[\u{1FAE0}-\u{1FAFF}\u{1FA77}-\u{1FA7C}\u{1FA87}-\u{1FA88}\u{1FAA9}-\u{1FAAF}\u{1FAB7}-\u{1FABF}\u{1FAC3}-\u{1FAC5}\u{1FACE}-\u{1FADB}\u{1F6DD}-\u{1F6DF}\u{1F7F0}\u{1F979}\u{1F9CC}]/u
 const scan = (label: string, s: string) => tooNew.test(s) && bad(`${label}: emoji too new to render everywhere: ${s}`)

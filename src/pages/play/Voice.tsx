@@ -10,13 +10,14 @@ import { say, pickOne } from '../../lib/voice'
 import { useMicLevel, micSupported } from '../../lib/mic'
 import { useStore } from '../../lib/store'
 import { celebrate, sfx } from '../../lib/fx'
+import { Picto } from '../../components/Picto'
 
 const COLOR = '#fb8500'
 const GAMES = [
-  { id: 'rocket', name: 'Rocket', emoji: '🚀', hint: 'Make a long “aaah” sound' },
-  { id: 'balloon', name: 'Balloons', emoji: '🎈', hint: 'Blow them up with your voice' },
-  { id: 'animals', name: 'Animal turns', emoji: '🐮', hint: 'Copy the animal sounds' },
-  { id: 'loud', name: 'Mouse & lion', emoji: '🦁', hint: 'Whisper and roar' },
+  { id: 'rocket', k: 'rocket', name: 'Rocket', emoji: '🚀', hint: 'Make a long “aaah” sound' },
+  { id: 'balloon', k: 'balloon', name: 'Balloons', emoji: '🎈', hint: 'Blow them up with your voice' },
+  { id: 'animals', k: 'cow', name: 'Animal turns', emoji: '🐮', hint: 'Copy the animal sounds' },
+  { id: 'loud', k: 'lion', name: 'Mouse & lion', emoji: '🦁', hint: 'Whisper and roar' },
 ]
 
 export function VoiceHome() {
@@ -27,7 +28,7 @@ export function VoiceHome() {
       <div className="grid gap-4 sm:grid-cols-2">
         {GAMES.map((g) => (
           <motion.button key={g.id} whileTap={{ scale: 0.95 }} onClick={() => nav('/voice/' + g.id)} className="flex items-center gap-4 rounded-[2rem] bg-white p-5 text-left shadow-[0_6px_0_0_rgba(0,0,0,0.1)]">
-            <span className="text-6xl">{g.emoji}</span>
+            <Picto k={g.k} fallback={g.emoji} className="h-20 w-20" />
             <span>
               <span className="block font-display text-2xl font-bold">{g.name}</span>
               <span className="text-sm text-ink-soft">{g.hint}</span>
@@ -62,11 +63,13 @@ function Rocket({ level, onWin }: { level: number; onWin: () => void }) {
         </span>
       ))}
       <div className="absolute bottom-0 h-10 w-full bg-[#7cb518]" />
-      <motion.div className="absolute left-1/2 -translate-x-1/2 text-8xl" animate={{ bottom: `calc(${h * 0.8}% + 30px)`, rotate: level > VOICE ? [-2, 2, -2] : 0 }} transition={{ duration: 0.15 }}>
-        <span className="inline-block -rotate-45">🚀</span>
+      <motion.div className="absolute left-1/2 h-32 w-32 -translate-x-1/2 text-8xl" animate={{ bottom: `calc(${h * 0.8}% + 30px)`, rotate: level > VOICE ? [-2, 2, -2] : 0 }} transition={{ duration: 0.15 }}>
+        <Picto k="rocket" fallback="🚀" />
         {level > VOICE && <motion.div className="mx-auto -mt-3 text-center text-5xl" animate={{ scale: [1, 1.3, 1] }} transition={{ duration: 0.2, repeat: Infinity }}>🔥</motion.div>}
       </motion.div>
-      <div className="absolute right-3 top-3 text-5xl">🌙</div>
+      <div className="absolute right-3 top-3 h-16 w-16 overflow-hidden rounded-xl">
+        <Picto k="moon" fallback="🌙" />
+      </div>
     </div>
   )
 }
@@ -98,8 +101,8 @@ function Balloon({ level, onPop }: { level: number; onPop: () => void }) {
           💥
         </motion.div>
       ) : (
-        <motion.div animate={{ scale: size, rotate: level > VOICE ? [-3, 3, -3] : 0 }} transition={{ duration: 0.15 }} className="text-8xl">
-          🎈
+        <motion.div animate={{ scale: size, rotate: level > VOICE ? [-3, 3, -3] : 0 }} transition={{ duration: 0.15 }} className="h-40 w-40">
+          <Picto k="balloon" fallback="🎈" />
         </motion.div>
       )}
     </div>
@@ -109,11 +112,11 @@ function Balloon({ level, onPop }: { level: number; onPop: () => void }) {
 function Meter({ level, quiet }: { level: number; quiet?: boolean }) {
   return (
     <div className="mx-auto mt-4 flex max-w-xl items-center gap-3">
-      <span className="text-4xl">🐭</span>
+      <Picto k="mouse" fallback="🐭" className="h-14 w-14" />
       <div className="relative h-8 flex-1 overflow-hidden rounded-full bg-white shadow-inner">
         <motion.div className="h-full rounded-full" animate={{ width: `${Math.round(level * 100)}%`, background: quiet ? '#06d6a0' : '#ef476f' }} transition={{ duration: 0.1 }} />
       </div>
-      <span className="text-4xl">🦁</span>
+      <Picto k="lion" fallback="🦁" className="h-14 w-14" />
     </div>
   )
 }
@@ -190,14 +193,14 @@ export function VoiceGame() {
   }, [level]) // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <KidShell title={`${game.emoji} ${game.name}`} color={COLOR} back="/voice" chirpy={id !== 'animals'} mood={mood}>
+    <KidShell title={game.name} color={COLOR} back="/voice" chirpy={id !== 'animals'} mood={mood}>
       {done ? (
         <AllDone color={COLOR} onAgain={start} />
       ) : !on ? (
         <div className="mt-10 flex flex-col items-center gap-6 text-center">
-          <div className="text-9xl">{game.emoji}</div>
+          <Picto k={game.k} fallback={game.emoji} className="h-44 w-44" />
           <BigBtn color={COLOR} onClick={start} className="!text-3xl">
-            🎤 Start!
+            Start!
           </BigBtn>
           <p className="max-w-md text-sm text-ink/60">The microphone listens for sounds only while the game is open. Nothing is recorded or saved.</p>
           {error && <p className="font-semibold text-coral">{SAY.micHelp}</p>}
@@ -210,19 +213,19 @@ export function VoiceGame() {
           {id === 'animals' && animals[count] && (
             <div className="mt-6 flex flex-col items-center gap-4">
               <div className="flex items-end gap-6">
-                <motion.span key={count} initial={{ scale: 0.4 }} animate={{ scale: 1, rotate: turn === 'child' && level > VOICE ? [-6, 6, -6] : 0 }} className="text-[9rem] leading-none">
-                  {pic(animals[count].animal)}
+                <motion.span key={count} initial={{ scale: 0.4 }} animate={{ scale: 1, rotate: turn === 'child' && level > VOICE ? [-6, 6, -6] : 0 }} className="h-44 w-44">
+                  <Picto k={animals[count].animal} fallback={pic(animals[count].animal)} />
                 </motion.span>
                 <Chirpy size={130} mood={turn === 'child' ? 'listen' : mood} />
               </div>
               <div className="rounded-full bg-white px-6 py-3 font-display text-3xl font-bold">“{animals[count].sound}!”</div>
-              <div className="font-display text-2xl font-bold text-ink/60">{turn === 'child' ? '👂 Your turn!' : '🐦 Chirpy’s turn'}</div>
+              <div className="font-display text-2xl font-bold text-ink/60">{turn === 'child' ? 'Your turn!' : 'Chirpy’s turn'}</div>
             </div>
           )}
           {id === 'loud' && (
             <div className="mt-6 text-center">
-              <motion.div animate={{ scale: 1 + level * 0.6 }} transition={{ duration: 0.1 }} className="text-[9rem] leading-none">
-                {count % 2 === 0 ? '🐭' : '🦁'}
+              <motion.div animate={{ scale: 1 + level * 0.6 }} transition={{ duration: 0.1 }} className="mx-auto h-36 w-36">
+                <Picto k={count % 2 === 0 ? 'mouse' : 'lion'} fallback={count % 2 === 0 ? '🐭' : '🦁'} />
               </motion.div>
               <div className="mt-2 font-display text-3xl font-bold">{count % 2 === 0 ? 'Whisper like a mouse' : 'Roar like a lion!'}</div>
               <Meter level={level} quiet={count % 2 === 0} />

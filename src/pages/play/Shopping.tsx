@@ -6,12 +6,13 @@ import { SHOP_ITEMS, SHOP } from '../../data/games'
 import { say } from '../../lib/voice'
 import { useStore } from '../../lib/store'
 import { celebrate, sfx } from '../../lib/fx'
+import { Picto } from '../../components/Picto'
 
 const COLOR = '#06d6a0'
 const LEVELS = [
-  { id: '1', name: 'Look at the list', emoji: '📝', hint: 'Match the pictures on the list', n: 3 },
-  { id: '2', name: 'Remember the list', emoji: '🧠', hint: 'The list hides — can you remember?', n: 3 },
-  { id: '3', name: 'Big or little?', emoji: '🔍', hint: 'Listen for describing words', n: 3 },
+  { id: '1', k: 'shopping list', name: 'Look at the list', emoji: '📝', hint: 'Match the pictures on the list', n: 3 },
+  { id: '2', k: 'remember', name: 'Remember the list', emoji: '🧠', hint: 'The list hides — can you remember?', n: 3 },
+  { id: '3', k: 'board:big', name: 'Big or little?', emoji: '🔍', hint: 'Listen for describing words', n: 3 },
 ]
 
 export function ShoppingHome() {
@@ -21,7 +22,7 @@ export function ShoppingHome() {
       <div className="grid gap-4 sm:grid-cols-3">
         {LEVELS.map((l) => (
           <motion.button key={l.id} whileTap={{ scale: 0.95 }} onClick={() => nav('/shop/' + l.id)} className="flex flex-col items-center gap-2 rounded-[2rem] bg-white p-6 text-center shadow-[0_6px_0_0_rgba(0,0,0,0.1)]">
-            <span className="text-6xl">{l.emoji}</span>
+            <Picto k={l.k} fallback={l.emoji} className="h-20 w-20" />
             <span className="font-display text-2xl font-bold">{l.name}</span>
             <span className="text-sm text-ink-soft">{l.hint}</span>
           </motion.button>
@@ -115,7 +116,7 @@ export function ShoppingGame() {
   }
 
   return (
-    <KidShell title={`${cfg.emoji} ${cfg.name}`} color={COLOR} back="/shop" chirpy={false}>
+    <KidShell title={cfg.name} color={COLOR} back="/shop" chirpy={false}>
       {done ? (
         <AllDone color={COLOR} onAgain={() => setTrip(0)} />
       ) : (
@@ -123,9 +124,11 @@ export function ShoppingGame() {
           {/* shopping list */}
           <div className="rounded-[1.8rem] bg-white p-4 shadow-[0_6px_0_0_rgba(0,0,0,0.08)]" style={{ backgroundImage: 'repeating-linear-gradient(#fff 0 38px, #e8f1ff 38px 40px)' }}>
             <div className="mb-2 flex items-center justify-between">
-              <span className="font-display text-2xl font-bold">📝 List</span>
+              <span className="flex items-center gap-2 font-display text-2xl font-bold">
+                <Picto k="shopping list" className="h-10 w-10" /> List
+              </span>
               <button onClick={() => (setHidden(false), say([SHOP.peek, ...listSpeech().slice(1)], 180), level === '2' && setTimeout(() => setHidden(true), 4000))} className="rounded-full bg-sky-soft px-3 py-1 font-display font-bold text-[#1f5fd1]">
-                🔊 {level === '2' ? 'Peek' : 'Hear'}
+                {level === '2' ? 'Peek' : 'Hear'}
               </button>
             </div>
             <div className="flex flex-row flex-wrap gap-2 lg:flex-col">
@@ -133,9 +136,11 @@ export function ShoppingGame() {
                 const have = got.some((g) => matches(g, w))
                 return (
                   <div key={w.word + (w.size ?? '')} className="flex items-center gap-2 rounded-2xl bg-cream/70 px-3 py-2">
-                    <span className={`leading-none ${w.size === 'big' ? 'text-5xl' : w.size === 'little' ? 'text-2xl' : 'text-4xl'}`}>{hidden && !have ? '❓' : w.emoji}</span>
+                    <span className={`grid shrink-0 place-items-center ${w.size === 'big' ? 'h-14 w-14' : w.size === 'little' ? 'h-8 w-8' : 'h-11 w-11'}`}>
+                      {hidden && !have ? <span className="text-3xl text-ink/30">?</span> : <Picto k={w.word} fallback={w.emoji} />}
+                    </span>
                     <span className="font-display text-lg font-semibold">{hidden && !have ? '' : `${w.size ? w.size + ' ' : ''}${w.word}`}</span>
-                    {have && <span className="ml-auto text-2xl">✅</span>}
+                    {have && <span className="ml-auto text-2xl font-bold text-mint-deep">✓</span>}
                   </div>
                 )
               })}
@@ -149,7 +154,9 @@ export function ShoppingGame() {
                   const taken = got.some((g) => matches(g, it) && g === it)
                   return (
                     <motion.button key={idx} whileTap={{ scale: 0.88 }} animate={shake === idx ? { x: [0, -8, 8, -5, 0] } : {}} onClick={() => tap(it, idx)} disabled={taken} className={`grid aspect-square place-items-center rounded-2xl border-b-[6px] border-[#e2c39d] bg-white ${taken ? 'opacity-20' : ''}`}>
-                      <span className={`leading-none ${it.size === 'big' ? 'text-6xl' : it.size === 'little' ? 'text-3xl' : 'text-5xl'}`}>{it.emoji}</span>
+                      <span className={it.size === 'big' ? 'h-[92%] w-[92%]' : it.size === 'little' ? 'h-[45%] w-[45%]' : 'h-[72%] w-[72%]'}>
+                        <Picto k={it.word} fallback={it.emoji} />
+                      </span>
                     </motion.button>
                   )
                 })}
@@ -157,12 +164,12 @@ export function ShoppingGame() {
             </div>
             {/* trolley */}
             <motion.div animate={paid ? { x: [0, 30, 600] } : { x: 0 }} transition={{ duration: 1.2 }} className="mt-4 flex items-end gap-2">
-              <span className="text-7xl leading-none">🛒</span>
+              <Picto k="tile:shop" fallback="🛒" className="h-24 w-24 shrink-0" />
               <div className="flex min-h-14 flex-wrap items-end gap-1 rounded-2xl bg-white/70 px-3 py-2">
                 <AnimatePresence>
                   {got.map((g, i) => (
-                    <motion.span key={g.word + i} initial={{ y: -80, scale: 0.4 }} animate={{ y: 0, scale: 1 }} className={g.size === 'little' ? 'text-2xl' : 'text-4xl'}>
-                      {g.emoji}
+                    <motion.span key={g.word + i} initial={{ y: -80, scale: 0.4 }} animate={{ y: 0, scale: 1 }} className={g.size === 'little' ? 'h-7 w-7' : 'h-11 w-11'}>
+                      <Picto k={g.word} fallback={g.emoji} />
                     </motion.span>
                   ))}
                 </AnimatePresence>
@@ -170,7 +177,9 @@ export function ShoppingGame() {
             </motion.div>
             <div className="mt-3 flex justify-center gap-2">
               {Array.from({ length: trips }, (_, k) => (
-                <span key={k} className={`text-3xl ${k < trip ? '' : 'opacity-25 grayscale'}`}>🛒</span>
+                <span key={k} className={`h-10 w-10 ${k < trip ? '' : 'opacity-25 grayscale'}`}>
+                  <Picto k="tile:shop" fallback="🛒" />
+                </span>
               ))}
             </div>
           </div>
@@ -179,7 +188,7 @@ export function ShoppingGame() {
       {!done && level === '2' && hidden && got.length === 0 && (
         <div className="mt-4 flex justify-center">
           <BigBtn color="#9b5de5" onClick={() => say(SHOP.remember)}>
-            🧠 What did we need?
+            What did we need?
           </BigBtn>
         </div>
       )}

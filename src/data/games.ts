@@ -105,7 +105,6 @@ export const FACE_PARTS: FacePart[] = [
   { word: 'ears', emoji: '👂', slot: 'ears' },
   { word: 'hat', emoji: '🎩', slot: 'top' },
   { word: 'glasses', emoji: '👓', slot: 'glasses' },
-  { word: 'bow', emoji: '🎀', slot: 'top' },
   { word: 'crown', emoji: '👑', slot: 'top' },
   { word: 'scarf', emoji: '🧣', slot: 'neck' },
   { word: 'shoes', emoji: '👟', slot: 'feet' },
@@ -113,7 +112,7 @@ export const FACE_PARTS: FacePart[] = [
   { word: 'flower', emoji: '🌸', slot: 'hand' },
 ]
 export const PACK_ITEMS: { word: string; emoji: string }[] = [
-  { word: 'swimsuit', emoji: '🩱' }, { word: 'shorts', emoji: '🩳' }, { word: 'dress', emoji: '👗' }, { word: 'shirt', emoji: '👕' },
+  { word: 'swimsuit', emoji: '🩱' }, { word: 'dress', emoji: '👗' }, { word: 'shirt', emoji: '👕' },
   { word: 'jeans', emoji: '👖' }, { word: 'socks', emoji: '🧦' }, { word: 'shoes', emoji: '👟' }, { word: 'boots', emoji: '👢' },
   { word: 'cap', emoji: '🧢' }, { word: 'sunglasses', emoji: '🕶️' }, { word: 'jacket', emoji: '🧥' }, { word: 'scarf', emoji: '🧣' },
   { word: 'gloves', emoji: '🧤' }, { word: 'teddy', emoji: '🧸' }, { word: 'toothbrush', emoji: '🪥' }, { word: 'backpack', emoji: '🎒' },

@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { Lock } from 'lucide-react'
 import { Chirpy } from '../components/Chirpy'
+import { Picto } from '../components/Picto'
 import { say } from '../lib/voice'
 import { useStore } from '../lib/store'
 import { SAY, TILES } from '../data/phrases'
@@ -64,10 +65,12 @@ export function Home() {
                 say(TILES[a.id])
                 nav('/' + a.id)
               }}
-              className="flex aspect-square flex-col items-center justify-center gap-2 rounded-[2rem] p-3 text-white shadow-[0_8px_0_0_rgba(0,0,0,0.15)]"
+              className="flex aspect-square flex-col items-center justify-center gap-1.5 rounded-[2rem] p-3 text-white shadow-[0_8px_0_0_rgba(0,0,0,0.15)]"
               style={{ background: a.color }}
             >
-              <span className="text-6xl drop-shadow sm:text-7xl">{a.emoji}</span>
+              <span className="grid aspect-square w-[62%] place-items-center rounded-[1.4rem] bg-white p-2 shadow-inner">
+                <Picto k={'tile:' + a.id} fallback={a.emoji} />
+              </span>
               <span className="font-display text-xl font-bold leading-tight drop-shadow-sm sm:text-2xl">{TILES[a.id]}</span>
             </motion.button>
           ))}

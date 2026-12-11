@@ -7,9 +7,11 @@ import { pic, wordOf } from '../../data/words'
 import { say } from '../../lib/voice'
 import { useStore } from '../../lib/store'
 import { sfx } from '../../lib/fx'
+import { Picto } from '../../components/Picto'
+import { CATEGORY_PIC } from '../../data/pictoKeys'
 
 const COLOR = '#00bbf9'
-type Item = { word: string; emoji: string; bg: string }
+type Item = { word: string; k: string; emoji: string; bg: string }
 
 export function TalkBoard() {
   const store = useStore()
@@ -18,8 +20,8 @@ export function TalkBoard() {
   const [spoken, setSpoken] = useState(0)
   const items: Item[] =
     folder === 'core'
-      ? BOARD.map((b) => ({ word: b.word, emoji: b.emoji, bg: BOARD_COLOURS[b.kind] }))
-      : CATEGORIES.find((c) => c.id === folder)!.words.map((w) => ({ word: wordOf(w), emoji: pic(w), bg: '#ffe1c7' }))
+      ? BOARD.map((b) => ({ word: b.word, k: 'board:' + b.word, emoji: b.emoji, bg: BOARD_COLOURS[b.kind] }))
+      : CATEGORIES.find((c) => c.id === folder)!.words.map((w) => ({ word: wordOf(w), k: w, emoji: pic(w), bg: '#ffe1c7' }))
   const add = (it: Item) => {
     sfx.tap()
     say(it.word)
@@ -43,7 +45,9 @@ export function TalkBoard() {
           {strip.length === 0 && <span className="px-2 font-display text-lg text-ink/40">Tap pictures to talk…</span>}
           {strip.map((s, i) => (
             <span key={i} className="flex flex-col items-center rounded-xl px-2 py-1" style={{ background: s.bg }}>
-              <span className="text-3xl leading-none">{s.emoji}</span>
+              <span className="h-10 w-10 rounded-lg bg-white p-0.5">
+                <Picto k={s.k} fallback={s.emoji} />
+              </span>
               <span className="text-xs font-bold">{s.word}</span>
             </span>
           ))}
@@ -63,8 +67,11 @@ export function TalkBoard() {
         {['core', ...BOARD_FOLDERS].map((f) => {
           const c = CATEGORIES.find((x) => x.id === f)
           return (
-            <button key={f} onClick={() => setFolder(f)} className={`rounded-full px-4 py-2 font-display text-lg font-bold ${folder === f ? 'bg-ink text-white' : 'bg-white/80'}`}>
-              {f === 'core' ? '⭐ Talk' : `${c!.emoji} ${c!.name}`}
+            <button key={f} onClick={() => setFolder(f)} className={`flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-4 font-display text-lg font-bold ${folder === f ? 'bg-ink text-white' : 'bg-white/80'}`}>
+              <span className="h-9 w-9 rounded-full bg-white p-0.5">
+                <Picto k={f === 'core' ? 'tile:talk' : CATEGORY_PIC[f]} fallback={c?.emoji ?? '⭐'} />
+              </span>
+              {f === 'core' ? 'Talk' : c!.name}
             </button>
           )
         })}
@@ -73,7 +80,9 @@ export function TalkBoard() {
       <div className="grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-8">
         {items.map((it) => (
           <motion.button key={it.word} whileTap={{ scale: 0.88 }} onClick={() => add(it)} className="flex aspect-square flex-col items-center justify-center rounded-2xl border-2 border-black/5 shadow-[0_4px_0_0_rgba(0,0,0,0.08)]" style={{ background: it.bg }}>
-            <span className="text-4xl leading-none sm:text-5xl">{it.emoji}</span>
+            <span className="aspect-square w-[70%] rounded-xl bg-white p-1">
+              <Picto k={it.k} fallback={it.emoji} />
+            </span>
             <span className="mt-1 text-sm font-bold sm:text-base">{it.word}</span>
           </motion.button>
         ))}

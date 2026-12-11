@@ -39,7 +39,7 @@ export const PIC: Record<string, string> = {
   lizard: '🦎', present: '🎁', fishing: '🎣', seashell: '🐚', picture: '🖼️', magic: '🪄', angel: '👼', television: '📺',
   yellow: '💛', melon: '🍈', parrot: '🦜', birthday: '🎂',
   // listening pairs
-  sip: '🥤', chip: '🍟', she: '👩', shock: '⚡', pork: '🥓',
+  sip: '🥤', chip: '🍟', she: '👩', pork: '🥓',
   // people
   boy: '👦', girl: '👧', baby: '👶', mum: '👩', dad: '👨', nana: '👵', pop: '👴', teacher: '🧑‍🏫', doctor: '🧑‍⚕️', friend: '🧒',
   witch: '🧙', fairy: '🧚', pirate: '🏴‍☠️', king: '🤴', queen: '👸', ghost: '👻', alien: '👽', clown: '🤡',

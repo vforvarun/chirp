@@ -6,6 +6,7 @@ import { Chirpy, type Mood } from './Chirpy'
 import { say } from '../lib/voice'
 import { pic, wordOf } from '../data/words'
 import { useStore } from '../lib/store'
+import { Picto } from './Picto'
 import { celebrate, sfx } from '../lib/fx'
 import { SAY } from '../data/phrases'
 
@@ -35,7 +36,7 @@ export function KidShell({ title, color = '#ffbe0b', children, mood = 'idle', ch
 
 /** A big tappable picture. */
 export function Pic({ w, size = 'lg', onClick, state, label = true, speak = true, className = '', disabled }: { w: string; size?: 'sm' | 'md' | 'lg' | 'xl'; onClick?: () => void; state?: 'right' | 'wrong' | 'picked' | null; label?: boolean; speak?: boolean; className?: string; disabled?: boolean }) {
-  const dims = { sm: 'h-20 w-20 text-4xl', md: 'h-28 w-28 text-6xl', lg: 'h-36 w-36 text-7xl sm:h-40 sm:w-40 sm:text-8xl', xl: 'h-56 w-56 text-[8rem] sm:h-64 sm:w-64 sm:text-[9rem]' }[size]
+  const dims = { sm: 'h-20 w-20 p-2 text-4xl', md: 'h-28 w-28 p-2.5 text-6xl', lg: 'h-36 w-36 p-3 text-7xl sm:h-40 sm:w-40 sm:text-8xl', xl: 'h-56 w-56 p-5 text-[8rem] sm:h-64 sm:w-64 sm:text-[9rem]' }[size]
   const ring = state === 'right' ? 'ring-8 ring-mint' : state === 'wrong' ? 'ring-8 ring-coral/70' : state === 'picked' ? 'ring-8 ring-sun' : ''
   return (
     <motion.button
@@ -49,7 +50,9 @@ export function Pic({ w, size = 'lg', onClick, state, label = true, speak = true
       }}
       className={`flex flex-col items-center gap-1 ${className}`}
     >
-      <span className={`grid place-items-center rounded-[2rem] bg-white leading-none shadow-[0_6px_0_0_rgba(0,0,0,0.1)] ${dims} ${ring}`}>{pic(w)}</span>
+      <span className={`grid place-items-center rounded-[2rem] bg-white leading-none shadow-[0_6px_0_0_rgba(0,0,0,0.1)] ${dims} ${ring}`}>
+        <Picto k={w} fallback={pic(w)} />
+      </span>
       {label && <span className="font-display text-lg font-semibold text-ink/80">{wordOf(w)}</span>}
     </motion.button>
   )
@@ -96,7 +99,7 @@ export function StickerReward() {
               {st}
             </motion.div>
             <div className="font-display text-3xl font-bold">New sticker!</div>
-            <button className="mt-5 rounded-full bg-mint px-10 py-4 font-display text-2xl font-bold text-white shadow-[0_6px_0_0_var(--color-mint-deep)]">Yay! 🎉</button>
+            <button className="mt-5 rounded-full bg-mint px-10 py-4 font-display text-2xl font-bold text-white shadow-[0_6px_0_0_var(--color-mint-deep)]">Yay!</button>
           </motion.div>
         </motion.div>
       )}
@@ -136,13 +139,13 @@ export function AllDone({ onAgain, color = '#2ec4b6' }: { onAgain: () => void; c
   return (
     <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="mt-10 flex flex-col items-center gap-6 text-center">
       <Chirpy size={170} mood="happy" />
-      <div className="font-display text-4xl font-bold">All done! 🎉</div>
+      <div className="font-display text-4xl font-bold">All done!</div>
       <div className="flex flex-wrap justify-center gap-4">
         <BigBtn color={color} onClick={onAgain}>
-          🔁 Again!
+          Again!
         </BigBtn>
         <BigBtn color="#9b5de5" onClick={() => nav('/')}>
-          🏠 Home
+          Home
         </BigBtn>
       </div>
     </motion.div>

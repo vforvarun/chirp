@@ -9,6 +9,7 @@ import { say, pickOne } from '../../lib/voice'
 import { useStore } from '../../lib/store'
 import { playUrl, micSupported } from '../../lib/mic'
 import { sfx } from '../../lib/fx'
+import { Picto, pictoUrl } from '../../components/Picto'
 
 const COLOR = '#ff9f1c'
 const LEVELS = [
@@ -19,37 +20,44 @@ const LEVELS = [
 
 interface Opt {
   key: string
+  k: string // picture key
   emoji: string
   word: string
 }
 function optionsFor(s: Scene, part: Part): Opt[] {
   if (part === 'who') {
     const others = sample((Object.keys(WHO_INFO) as Who[]).filter((w) => w !== s.who), 2)
-    return shuffle([s.who, ...others]).map((w) => ({ key: w, emoji: WHO_INFO[w].emoji, word: w }))
+    return shuffle([s.who, ...others]).map((w) => ({ key: w, k: w, emoji: WHO_INFO[w].emoji, word: w }))
   }
   if (part === 'doing') {
     const others = sample(Object.keys(VERB_ICON).filter((v) => v !== s.doing), 2)
-    return shuffle([s.doing, ...others]).map((v) => ({ key: v, emoji: VERB_ICON[v], word: v }))
+    return shuffle([s.doing, ...others]).map((v) => ({ key: v, k: 'act:' + v, emoji: VERB_ICON[v], word: v }))
   }
   if (part === 'what') {
     const pool = [...new Map(SCENES.filter((x) => x.what && x.what.word !== s.what!.word).map((x) => [x.what!.word, x.what!])).values()]
-    return shuffle([s.what!, ...sample(pool, 2)]).map((o) => ({ key: o.word, emoji: o.emoji, word: o.word }))
+    return shuffle([s.what!, ...sample(pool, 2)]).map((o) => ({ key: o.word, k: o.word, emoji: o.emoji, word: o.word }))
   }
   const others = sample(Object.keys(PLACES).filter((p) => p !== s.where), 2)
-  return shuffle([s.where, ...others]).map((p) => ({ key: p, emoji: PLACES[p].emoji, word: PLACES[p].name }))
+  return shuffle([s.where, ...others]).map((p) => ({ key: p, k: 'place:' + p, emoji: PLACES[p].emoji, word: PLACES[p].name }))
 }
 const correctKey = (s: Scene, part: Part) => (part === 'who' ? s.who : part === 'doing' ? s.doing : part === 'what' ? s.what!.word : s.where)
 
 function SceneCard({ s, showWhere }: { s: Scene; showWhere: boolean }) {
   const place = PLACES[s.where]
   return (
-    <div className="relative mx-auto flex h-56 w-full max-w-xl items-end justify-center gap-4 overflow-hidden rounded-[2.5rem] px-6 pb-6 shadow-[0_8px_0_0_rgba(0,0,0,0.08)] sm:h-64" style={{ background: showWhere ? place.bg : '#f4f1ea' }}>
-      {showWhere && <span className="absolute right-5 top-3 text-6xl opacity-90">{place.emoji}</span>}
-      <motion.span animate={{ y: [0, -8, 0] }} transition={{ duration: 1.6, repeat: Infinity }} className="text-[8rem] leading-none drop-shadow sm:text-[9rem]">
-        {s.actor ?? WHO_INFO[s.who].emoji}
+    <div className="relative mx-auto flex h-56 w-full max-w-xl items-center justify-center gap-3 overflow-hidden rounded-[2.5rem] px-4 shadow-[0_8px_0_0_rgba(0,0,0,0.08)] sm:h-64 sm:gap-4" style={{ background: showWhere ? place.bg : '#f4f1ea' }}>
+      {showWhere && pictoUrl('place:' + s.where) && <img src={pictoUrl('place:' + s.where)} alt="" className="absolute inset-0 h-full w-full object-cover opacity-45" />}
+      <motion.span animate={{ y: [0, -8, 0] }} transition={{ duration: 1.6, repeat: Infinity }} className="relative h-36 w-36 rounded-[1.6rem] bg-white p-2 shadow-md sm:h-44 sm:w-44">
+        <Picto k={s.who} fallback={WHO_INFO[s.who].emoji} />
       </motion.span>
-      {s.what && !s.actor && <span className="mb-4 text-[4.5rem] leading-none drop-shadow">{s.what.emoji}</span>}
-      {s.what && s.actor && s.doing !== 'riding' && <span className="mb-4 text-[4.5rem] leading-none drop-shadow">{s.what.emoji}</span>}
+      <span className="relative h-28 w-28 rounded-[1.4rem] bg-white p-2 shadow-md sm:h-32 sm:w-32">
+        <Picto k={'act:' + s.doing} fallback={s.actor ?? ''} />
+      </span>
+      {s.what && (
+        <span className="relative h-24 w-24 rounded-[1.2rem] bg-white p-2 shadow-md sm:h-28 sm:w-28">
+          <Picto k={s.what.word} fallback={s.what.emoji} />
+        </span>
+      )}
     </div>
   )
 }
@@ -118,7 +126,7 @@ export function PictureTalk() {
   }
 
   return (
-    <KidShell title="Picture talk" color={COLOR} mood={step >= parts.length ? 'happy' : 'idle'} right={<button onClick={() => nav('/sentences')} className="hidden rounded-full bg-white px-4 py-3 font-display font-bold shadow-[0_5px_0_0_rgba(0,0,0,0.1)] sm:block">🧩 Make my own</button>}>
+    <KidShell title="Picture talk" color={COLOR} mood={step >= parts.length ? 'happy' : 'idle'} right={<button onClick={() => nav('/sentences')} className="hidden rounded-full bg-white px-4 py-3 font-display font-bold shadow-[0_5px_0_0_rgba(0,0,0,0.1)] sm:block">Make my own</button>}>
       <div className="mb-4 flex flex-wrap justify-center gap-2">
         {LEVELS.map((l) => (
           <button key={l.n} onClick={() => (setLevel(l.n), setRound(0), setSeed(seed + 1))} className={`rounded-full px-4 py-2 font-display text-lg font-bold ${level === l.n ? 'bg-ink text-white' : 'bg-white/80'}`}>
@@ -161,7 +169,9 @@ export function PictureTalk() {
               <div className="flex flex-wrap justify-center gap-4">
                 {opts.map((o) => (
                   <motion.button key={o.key + step} whileTap={{ scale: 0.9 }} animate={wrong === o.key ? { x: [0, -8, 8, -5, 0] } : {}} onClick={() => pick(o)} className="flex w-32 flex-col items-center rounded-[1.8rem] bg-white p-3 shadow-[0_6px_0_0_rgba(0,0,0,0.1)] sm:w-36" style={{ borderBottom: `6px solid ${CS_COLOURS[part]}` }}>
-                    <span className="text-6xl leading-none">{o.emoji}</span>
+                    <span className="h-24 w-24">
+                      <Picto k={o.k} fallback={o.emoji} />
+                    </span>
                     <span className="mt-1 font-display text-lg font-semibold">{o.word}</span>
                   </motion.button>
                 ))}
@@ -174,12 +184,12 @@ export function PictureTalk() {
                 {micSupported() && <RecordButton onDone={async (u) => { if (u) { setClip(u); await say(SAY.playBack); await playUrl(u) } }} />}
                 {clip && (
                   <motion.button whileTap={{ scale: 0.9 }} onClick={() => playUrl(clip)} className="grid h-16 w-16 place-items-center rounded-full bg-white text-3xl shadow-[0_5px_0_0_rgba(0,0,0,0.12)]" aria-label="Hear me again">
-                    🙉
+                    <Picto k="tile:listen" fallback="🙉" className="h-11 w-11" />
                   </motion.button>
                 )}
               </div>
               <BigBtn color={COLOR} onClick={() => (say(pickOne(SAY.great)), next())}>
-                ➡️ Next picture
+                Next picture
               </BigBtn>
             </motion.div>
           )}

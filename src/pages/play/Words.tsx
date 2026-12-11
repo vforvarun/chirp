@@ -4,10 +4,11 @@ import { motion } from 'motion/react'
 import { KidShell, Pic, SpeakBtn, Stars, AllDone, useRounds, sample, BigBtn } from '../../components/kid'
 import { CATEGORIES } from '../../data/kids'
 import { SAY, T } from '../../data/phrases'
-import { pic } from '../../data/words'
+import { CATEGORY_PIC } from '../../data/pictoKeys'
 import { say, pickOne } from '../../lib/voice'
 import { useStore } from '../../lib/store'
 import { sfx } from '../../lib/fx'
+import { Picto } from '../../components/Picto'
 
 const COLOR = '#ffbe0b'
 
@@ -21,7 +22,9 @@ export function WordsHome() {
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
         {CATEGORIES.map((c) => (
           <motion.button key={c.id} whileTap={{ scale: 0.93 }} onClick={() => (say(c.name), nav('/words/' + c.id))} className="flex aspect-square flex-col items-center justify-center gap-1 rounded-[2rem] text-white shadow-[0_8px_0_0_rgba(0,0,0,0.15)]" style={{ background: c.color }}>
-            <span className="text-7xl drop-shadow">{c.emoji}</span>
+            <span className="h-24 w-24 rounded-[1.4rem] bg-white p-2">
+              <Picto k={CATEGORY_PIC[c.id]} fallback={c.emoji} />
+            </span>
             <span className="font-display text-2xl font-bold drop-shadow-sm">{c.name}</span>
           </motion.button>
         ))}
@@ -67,7 +70,7 @@ function FindGame({ words, color, onExit }: { words: string[]; color: string; on
       <div className="flex items-center gap-3">
         <SpeakBtn text={T.find(q.target)} />
         <button onClick={onExit} className="rounded-full bg-white/80 px-4 py-2 font-display font-bold">
-          👀 Explore
+          Explore
         </button>
       </div>
       <div className="grid grid-cols-2 gap-5">
@@ -87,14 +90,14 @@ export function WordsCategory() {
     if (!game) say(SAY.tapToHear)
   }, [game])
   return (
-    <KidShell title={`${c.emoji} ${c.name}`} color={c.color} back="/words">
+    <KidShell title={c.name} color={c.color} back="/words">
       {game ? (
         <FindGame words={c.words} color={c.color} onExit={() => setGame(false)} />
       ) : (
         <>
           <div className="mb-5 flex justify-center">
             <BigBtn color={c.color} onClick={() => setGame(true)}>
-              🔍 Play “Find it”
+              Play “Find it”
             </BigBtn>
           </div>
           <div className="grid grid-cols-3 gap-4 sm:grid-cols-4 lg:grid-cols-6">
@@ -102,7 +105,7 @@ export function WordsCategory() {
               <Pic key={w} w={w} size="md" />
             ))}
           </div>
-          <p className="mt-6 text-center text-sm text-ink/60">Grown-up tip: tap together, then talk about it — “A cow! The cow says moo. Big cow!” {pic('cow')}</p>
+          <p className="mt-6 text-center text-sm text-ink/60">Grown-up tip: tap together, then talk about it — “A cow! The cow says moo. Big cow!”</p>
         </>
       )}
     </KidShell>
