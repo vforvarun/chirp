@@ -22,7 +22,12 @@ npm run check   # content integrity (pictures, games, phrases)
 npm run build
 ```
 
-Chirpy’s voice is pre-recorded with Kokoro (`scripts/narrate.ts`); re-run it after changing any spoken text.
+Chirpy’s voice is pre-recorded. Chirpy's own lines, Say it, Listening and Word world use the ElevenLabs voice
+“Milly – Cheerful Aussie Presenter” (eleven_v3, files `public/voice/el-*.m4a`); the rest still uses Kokoro
+(`scripts/narrate.ts`, which keeps the `el-` clips). ElevenLabs recording works in batches: `scripts/eleven-batches.ts`
+plans them, each batch is generated as one take, `scripts/eleven-words.py` (local Whisper, MLX) times the words when
+ElevenLabs doesn't return timestamps, `scripts/eleven-split.py` cuts one clip per phrase at the pauses, and
+`scripts/eleven-verify.py` re-transcribes the clips and sends any doubtful one back to Kokoro for a redo.
 
 Deploy: `npm run deploy` publishes `dist/` to the `gh-pages` branch (GitHub Pages).
 
