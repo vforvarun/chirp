@@ -4,7 +4,7 @@ import { Page, PageHeader, Card, Button } from '../../components/ui'
 import { STRATEGIES, type Strategy } from '../../data/grownups'
 import { useStore } from '../../lib/store'
 
-const GROUPS: Strategy['group'][] = ['Connect', 'Respond & model', 'Create chances', 'Books & songs', 'Speech sounds', 'Special situations']
+const GROUPS: Strategy['group'][] = ['Connect', 'Respond & model', 'Create chances', 'Language skills', 'Books & songs', 'Speech sounds', 'Special situations']
 
 export function StrategiesPage() {
   const tried = useStore((s) => s.tried)

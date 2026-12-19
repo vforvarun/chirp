@@ -15,6 +15,7 @@ export const EXTRA: Record<string, { q: string; hint?: string[] }> = {
   'tile:voice': { q: 'shout', hint: ['verb'] },
   'tile:follow': { q: 'point', hint: ['verb'] },
   'tile:talk': { q: 'communication board' },
+  'tile:isit': { q: 'yes or no' },
   'tile:feelings': { q: 'emotions' },
   'tile:rhymes': { q: 'clap', hint: ['verb'] },
   'tile:stickers': { q: 'sticker' },

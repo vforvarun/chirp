@@ -6,7 +6,7 @@ export interface Strategy {
   id: string
   title: string
   emoji: string
-  group: 'Connect' | 'Respond & model' | 'Create chances' | 'Books & songs' | 'Speech sounds' | 'Special situations'
+  group: 'Connect' | 'Respond & model' | 'Create chances' | 'Language skills' | 'Books & songs' | 'Speech sounds' | 'Special situations'
   what: string
   why: string
   tryIt: string[]
@@ -70,7 +70,7 @@ export const STRATEGIES: Strategy[] = [
     id: 'stand-out', title: 'Make important words stand out', emoji: '🔦', group: 'Respond & model',
     what: 'Use short, simple sentences, stress the key word, slow down a little, and show what the word means with a gesture or object. Repeat key words several times. (Hanen’s “Four S’s”: Say less, Stress, Go slow, Show.)',
     why: 'Clear, repeated, highlighted words are much easier for a child to notice, understand and eventually say.',
-    tryIt: ['“The BALL. Roll the ball. Bye-bye, ball!”', 'Point to or hold up the thing you are naming.', 'Pause after the key word.'],
+    tryIt: ['“The BALL. Roll the ball. Bye-bye, ball!”', 'Point to or hold up the thing you are naming.', 'Pause after the key word.', 'Match your sentences to theirs: about as long as your child’s, or just a little longer.'],
     example: [['Instead of', '“Can you go and get your shoes from the hallway because we need to leave?”'], ['Try', '“SHOES. Get your shoes.” (point) “Shoes on!”']],
     learnMore: { label: 'Hanen: make words stand out', url: 'https://hanen.org/information-tips/make-words-stand-out-with-the-four-ss' },
   },
@@ -85,14 +85,14 @@ export const STRATEGIES: Strategy[] = [
     id: 'choices', title: 'Offer choices', emoji: '🍎', group: 'Create chances',
     what: 'Hold up two options and name them: “Apple or banana?”',
     why: 'Choices give your child a reason to communicate and give them the words they need right then. They can point at first; you then say the word.',
-    tryIt: ['Offer the one you think they want last — children often repeat the last word.', 'Accept a point or reach, then model: “Banana!”', 'Use choices at snack time, dressing and play.'],
+    tryIt: ['Offer the one you think they want last — children often repeat the last word.', 'Accept a point or reach, then model: “Banana!”', 'Use choices at snack time, dressing and play.', 'For a child using short sentences, make the choices a little longer: “The cup with spots, or the cup with stripes?”'],
     example: [['You', '“Blue cup or red cup?” (holds both up)'], ['Child', '(reaches for red) “Ed!”'], ['You', '“Red cup! Here’s your red cup.”']],
   },
   {
     id: 'temptations', title: 'Set up reasons to talk', emoji: '🎁', group: 'Create chances',
     what: 'Create small, fun “problems” that invite your child to communicate — then wait.',
     why: 'If everything is always within reach, children don’t need to ask. A little gap gives them a reason to send a message.',
-    tryIt: ['Put a favourite toy in sight but out of reach.', 'Give a little bit at a time (a few blocks, a little snack) so they ask for more.', 'Use a container they can’t open.', 'Do something silly — put a sock on your hand — and wait.'],
+    tryIt: ['Put a favourite toy in sight but out of reach.', 'Give a little bit at a time (a few blocks, a little snack) so they ask for more.', 'Use a container they can’t open.', 'Do something silly — put a sock on your hand — and wait.', 'Ask for things yourself so they hear how: “Can I have the big block?”, “Can you help me?”', 'Turn their “that one!” into a request: “The red cup, please?”'],
     example: [['You', '(gives two blocks, keeps the rest, waits)'], ['Child', '“More!”'], ['You', '“More blocks! Here you go.”']],
   },
   {
@@ -101,6 +101,41 @@ export const STRATEGIES: Strategy[] = [
     why: 'Predictable routines let children anticipate the words and step in. Hanen’s ROCK idea sums it up: Repeat, Offer a turn, Cue your child, Keep it fun.',
     tryIt: ['“Ready, set…” (pause) — wait for “go!”', 'Peekaboo: wait before “boo!”', 'Once they’re confident, change one small thing to keep it interesting.'],
     example: [['You', '“One, two…” (holds the ball up, waits)'], ['Child', '“Ree!”'], ['You', '“Three! Throw!”']],
+  },
+  {
+    id: 'no-not', title: 'Words for “no”', emoji: '🙅', group: 'Language skills',
+    what: 'Use “no” and “not” words in your own short sentences, many times, in play and everyday jobs: not, don’t, won’t, can’t, isn’t.',
+    why: 'Children need these words to tell you what they don’t want, what’s wrong and what doesn’t belong. “No” and “not” come first; “don’t”, “won’t” and “can’t” are harder, and “shouldn’t” and “couldn’t” come later.',
+    tryIt: ['Puzzles: “That piece doesn’t fit. It won’t go there!” — then pause.', 'Washing: “Not mine! That sock’s not mine. That’s Dad’s.”', 'Shopping list: “We don’t need milk. We don’t need bread…” and let them add one.', 'Play Chirp’s “Is it?” game together.'],
+    example: [['You', '(trying a puzzle piece) “It won’t fit! It doesn’t go there.” (waits)'], ['Child', '“Won’t fit!”'], ['You', '“It won’t fit. Let’s try here!”']],
+  },
+  {
+    id: 'questions', title: 'Questions: easy to hard', emoji: '❓', group: 'Language skills',
+    what: 'Ask questions that match your child, then show them how to answer. Move up a step when the easier ones are going well. Also turn their words into questions, so they hear how to ask.',
+    why: 'Questions get harder in a fairly predictable order. Starting at the right level means your child succeeds, and offering two answers shows them exactly what an answer sounds like.',
+    tryIt: ['Easier: “What’s that?” “Who is it?” “What is she doing?”', 'Harder: “Where did we go?” “What happened?” “How are they different?”', 'Harder still: “What will happen next?” “Which one is not a fruit?”', 'Hardest: “Why?” “What if…?” “How do you know?”', 'If they get stuck, give two answers: “Sandals or boots?”', 'Turn their words into a question: “Dog gone!” → “Where has the dog gone?”'],
+    example: [['You', '“What shall we put on the cake?” (pause) “Strawberries or sprinkles?”'], ['Child', '“Sprinkles!”'], ['You', '“Sprinkles on the cake! Yum.”']],
+  },
+  {
+    id: 'describe', title: 'Add describing words', emoji: '🎨', group: 'Language skills',
+    what: 'Talk about how things look, sound, feel and taste, and add a describing word to what your child says.',
+    why: 'Describing words let children tell you more, and help others picture what they mean. They also make sentences naturally longer.',
+    tryIt: ['Look: big, tiny, spotty, stripy, sparkly, red', 'Sound: loud, quiet, squeaky, booming', 'Feel: soft, bumpy, sticky, scratchy, cold', 'Taste: yummy, sour, sweet, crunchy, spicy', 'Play dough, cooking and the shops are great for this.'],
+    example: [['Child', '“I made a giraffe.”'], ['You', '“A tall giraffe! A tall, spotty giraffe.”']],
+  },
+  {
+    id: 'little-words', title: 'Fill in the little words', emoji: '🔤', group: 'Language skills',
+    what: 'When your child leaves out small words like “the”, “a”, “is”, “are” and “and”, say their sentence back with the little words put in.',
+    why: 'Little words carry a lot of meaning and make sentences easier to understand. Children learn them by hearing them in their own sentences, not by being corrected.',
+    tryIt: ['“Train on track.” → “The train is on the track.”', '“Where milk?” → “Where is the milk?”', 'Bath time: “The duck is in the water. The boat is in the water too.”', 'No need for them to repeat it.'],
+    example: [['Child', '“Doggy sleeping.”'], ['You', '“The doggy is sleeping. Shh!”']],
+  },
+  {
+    id: 'retell', title: 'Talk about what happened', emoji: '🗓️', group: 'Language skills',
+    what: 'Help your child tell you about things that happened: what, who, where and when. Retell their story with a few more details, and tell short stories about your day too.',
+    why: 'Telling what happened takes children beyond the here and now. It uses all their language skills, and it’s how they share their day with you, friends and teachers.',
+    tryIt: ['After an outing: “We went to the park. First we went on the swing…”', 'Bumps and scrapes: “Ouch! You hurt your knee at the park this morning.”', 'Tell another grown-up about your day in front of your child, and leave space for them to join in.', 'Use photos on your phone to talk about yesterday or the weekend.', 'Chirp’s Story time “what happened first?” game practises the order of events.'],
+    example: [['Child', '“I fall down.”'], ['You', '“You fell down! You fell off the slide at the park.”']],
   },
   {
     id: 'songs', title: 'Sing, rhyme and leave gaps', emoji: '🎶', group: 'Books & songs',
@@ -230,5 +265,6 @@ export const RESOURCES: { name: string; what: string; url: string }[] = [
   { name: 'The Hanen Centre — tips for parents', what: 'Free articles on helping children communicate during everyday life, from the creators of It Takes Two to Talk.', url: 'https://www.hanen.org/information-tips' },
   { name: 'Raising Children Network', what: 'Australian parenting website with articles on speech and language development.', url: 'https://raisingchildren.net.au' },
   { name: 'ASHA — information for the public', what: 'American Speech-Language-Hearing Association guides to speech, language and hearing.', url: 'https://www.asha.org/public/' },
+  { name: 'Western NSW Health — Language handouts', what: 'Free illustrated handouts from Australian speech pathologists on helping children with words, sentences, questions, describing, feelings and telling stories, with book ideas for each skill.', url: 'https://www.nsw.gov.au/sites/default/files/2023-01/Language-Handouts-complete-collection.pdf' },
   { name: 'Key Word Sign Australia', what: 'Learn simple signs to use alongside speech.', url: 'https://www.kwsa.org.au' },
 ]

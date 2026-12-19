@@ -209,3 +209,7 @@ export const SHAPES = ['circle', 'square', 'star', 'heart'] as const
 export const SIZE_WORDS = ['dog', 'cat', 'bear', 'duck', 'fish', 'ball', 'car', 'apple'] as const
 export const PLACES = ['in', 'on', 'under', 'next to'] as const
 export const PLACE_THINGS = ['cat', 'dog', 'bear', 'duck', 'mouse', 'rabbit'] as const
+
+/** “Is it?” — yes/no questions and “not” (negation). Words chosen because they already have a picture and a
+ *  “Here is a …” clip, which the game reuses for the answer. */
+export const IS_IT_WORDS = ['cat', 'dog', 'pig', 'cow', 'duck', 'horse', 'fish', 'bird', 'frog', 'bear', 'lion', 'monkey', 'apple', 'banana', 'cake', 'egg', 'pizza', 'ball', 'car', 'bus', 'boat', 'train', 'hat', 'shoe']

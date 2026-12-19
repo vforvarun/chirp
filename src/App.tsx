@@ -15,6 +15,7 @@ import { StoriesHome, StoryReader } from './pages/play/Stories'
 import { VoiceHome, VoiceGame } from './pages/play/Voice'
 import { RhymesHome, RhymeGame } from './pages/play/Rhymes'
 import { Feelings } from './pages/play/Feelings'
+import { IsIt } from './pages/play/IsIt'
 import { Stickers } from './pages/play/Stickers'
 import { Gate, GrownRoute } from './pages/grown/Gate'
 import { GrownHome } from './pages/grown/GrownHome'
@@ -54,6 +55,7 @@ export default function App() {
           <Route path="/rhymes" element={<RhymesHome />} />
           <Route path="/rhymes/:id" element={<RhymeGame />} />
           <Route path="/feelings" element={<Feelings />} />
+          <Route path="/isit" element={<IsIt />} />
           <Route path="/stickers" element={<Stickers />} />
           <Route path="/gate" element={<Gate />} />
           <Route element={<GrownRoute />}>

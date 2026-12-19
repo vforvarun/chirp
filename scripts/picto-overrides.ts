@@ -11,5 +11,5 @@ export const OVERRIDE: Record<string, number> = {
   'act:laughing': 30393, 'act:waving': 34467, 'act:flying': 29943, 'act:kicking': 5961, 'act:brushing': 2326, 'act:washing': 39545,
   'place:park': 2859, 'board:fast': 37850, 'board:my turn': 6632, 'board:your turn': 6625,
   // menu tiles
-  'tile:words': 6222, 'tile:talk': 38321, 'tile:heshe': 36560, 'tile:shop': 5948, 'tile:picture': 3281, 'tile:stickers': 4932,
+  'tile:words': 6222, 'tile:talk': 38321, 'tile:heshe': 36560, 'tile:shop': 5948, 'tile:picture': 3281, 'tile:stickers': 4932, 'tile:isit': 39012,
 }

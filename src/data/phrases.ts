@@ -3,7 +3,7 @@
 import { wordOf } from './words'
 import { STEPS, hereIs } from './soundSteps'
 import { SCENES as PIC_SCENES, partsFor, sentenceFor, questionFor, answerWord, FACE_PARTS, PACK_ITEMS, HS, SHOP_ITEMS, SHOP } from './games'
-import { SOUNDS, CONTRASTS, CATEGORIES, ACTIONS, FEELINGS, FEELING_STORIES, WHO, DOING, sentence, WANT, request, RHYME_SETS, CLAP_WORDS, STORIES, BOARD, ANIMAL_SOUNDS, FOLLOW_SETS, COLOURS, SHAPES, SIZE_WORDS, PLACES, PLACE_THINGS } from './kids'
+import { SOUNDS, CONTRASTS, CATEGORIES, ACTIONS, FEELINGS, FEELING_STORIES, WHO, DOING, sentence, WANT, request, RHYME_SETS, CLAP_WORDS, STORIES, BOARD, ANIMAL_SOUNDS, FOLLOW_SETS, COLOURS, SHAPES, SIZE_WORDS, PLACES, PLACE_THINGS, IS_IT_WORDS } from './kids'
 
 export const SAY = {
   hello: 'Hi! I’m Chirpy. Let’s play!',
@@ -49,15 +49,21 @@ export const SAY = {
   mirror: 'Look in the mirror. Watch your mouth!',
   getToKnow: 'Let’s meet the words first. Tap each picture.',
   letsPlay: 'Let’s play!',
+  isItIntro: 'Silly Chirpy gets mixed up! Is Chirpy right? Tap yes or no.',
+  yes: 'Yes!',
+  no: 'No!',
 }
 
 export const TILES: Record<string, string> = {
   say: 'Say it!', listen: 'Listen and find', words: 'Word world', follow: 'Follow me', sentences: 'Make a sentence',
-  picture: 'Picture talk', heshe: 'He or she?', shop: 'Shopping trip', talk: 'Talk board', stories: 'Story time', voice: 'Voice games', rhymes: 'Rhymes and claps', feelings: 'Feelings', stickers: 'My stickers',
+  picture: 'Picture talk', heshe: 'He or she?', shop: 'Shopping trip', talk: 'Talk board', isit: 'Is it?', stories: 'Story time', voice: 'Voice games', rhymes: 'Rhymes and claps', feelings: 'Feelings', stickers: 'My stickers',
 }
 
 // ---- templates ----
+const an = (w: string) => (/^[aeiou]/.test(w) ? 'an' : 'a')
 export const T = {
+  isIt: (w: string) => `Is it ${an(w)} ${w}?`,
+  notA: (w: string) => `No! It’s not ${an(w)} ${w}.`,
   soundIntro: (name: string) => `This is ${name}.`,
   sentence: (w: string) => `I can see the ${wordOf(w)}.`,
   which: (w: string) => `Which one is ${wordOf(w)}?`,
@@ -146,6 +152,11 @@ export function allPhrases(): string[] {
   }
   BOARD.forEach((b) => add(b.word))
   ANIMAL_SOUNDS.forEach((a) => add(T.animal(a.animal, a.sound)))
+  IS_IT_WORDS.forEach((w) => {
+    add(T.isIt(w))
+    add(T.notA(w))
+    add(hereIs(w))
+  })
   // Picture talk: questions, the growing sentence, and the first answer
   for (const s of PIC_SCENES)
     for (const level of [1, 2, 3]) {

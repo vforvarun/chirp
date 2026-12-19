@@ -20,6 +20,7 @@ export const ACTIVITIES: { id: string; emoji: string; color: string; ages?: stri
   { id: 'follow', emoji: '👉', color: '#06d6a0' },
   { id: 'talk', emoji: '💬', color: '#00bbf9' },
   { id: 'feelings', emoji: '😊', color: '#9b5de5' },
+  { id: 'isit', emoji: '❓', color: '#e76f51' },
   { id: 'rhymes', emoji: '🎵', color: '#7cb518' },
 ]
 
