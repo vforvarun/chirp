@@ -2,7 +2,7 @@
 export const OVERRIDE: Record<string, number> = {
   // animals & food
   chicken: 2403, bear: 2488, bug: 2924, cub: 6162, kitten: 2406, puppy: 7202,
-  'ice cream': 35209, cake: 2579, cookie: 3331, corn: 36287, nut: 8338, chip: 8653, jelly: 7118,
+  'ice cream': 35209, cake: 2579, cookie: 3331, pizza: 38699, lunch: 38057, pie: 9057, mango: 16813, mangoes: 16813, rice: 25556, peas: 23847, jug: 2435, fan: 2612, pan: 2558, corn: 36287, nut: 8338, chip: 8653, jelly: 7118,
   // things
   blocks: 4930, game: 37464, shoe: 2621, shoes: 2621, cap: 2411, balloon: 8313, paint: 4870, crown: 25016, bath: 32142, phone: 25269,
   ladder: 2743, plane: 2264, ship: 22155, star: 3100, saw: 2799, ring: 6900, log: 7819, stop: 35507, nail: 8306, card: 3182,

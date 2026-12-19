@@ -59,7 +59,7 @@ export const SCENES: Scene[] = [
   { id: 's19', who: 'girl', doing: 'dancing', where: 'school', actor: '💃' },
   { id: 's20', who: 'dad', doing: 'reading', what: { word: 'newspaper', emoji: '📰', phrase: 'the newspaper' }, where: 'garden' },
   { id: 's21', who: 'cat', doing: 'sleeping', where: 'bedroom' },
-  { id: 's22', who: 'mum', doing: 'eating', what: { word: 'sandwich', emoji: '🥪', phrase: 'a sandwich' }, where: 'park' },
+  { id: 's22', who: 'mum', doing: 'eating', what: { word: 'banana', emoji: '🍌', phrase: 'a banana' }, where: 'park' },
   { id: 's23', who: 'boy', doing: 'kicking', what: { word: 'ball', emoji: '⚽', phrase: 'a ball' }, where: 'beach' },
   { id: 's24', who: 'girl', doing: 'drinking', what: { word: 'juice', emoji: '🧃', phrase: 'some juice' }, where: 'beach' },
 ]
@@ -139,11 +139,11 @@ export const HS = {
 // ---------------- Shopping trip ----------------
 export const SHOP_ITEMS: { word: string; emoji: string }[] = [
   { word: 'milk', emoji: '🥛' }, { word: 'bread', emoji: '🍞' }, { word: 'apples', emoji: '🍎' }, { word: 'bananas', emoji: '🍌' },
-  { word: 'eggs', emoji: '🥚' }, { word: 'cheese', emoji: '🧀' }, { word: 'carrots', emoji: '🥕' }, { word: 'grapes', emoji: '🍇' },
+  { word: 'mangoes', emoji: '🥭' }, { word: 'cheese', emoji: '🧀' }, { word: 'carrots', emoji: '🥕' }, { word: 'grapes', emoji: '🍇' },
   { word: 'juice', emoji: '🧃' }, { word: 'tomatoes', emoji: '🍅' }, { word: 'strawberries', emoji: '🍓' }, { word: 'watermelon', emoji: '🍉' },
-  { word: 'chicken', emoji: '🍗' }, { word: 'pasta', emoji: '🍝' }, { word: 'butter', emoji: '🧈' }, { word: 'biscuits', emoji: '🍪' },
+  { word: 'rice', emoji: '🍚' }, { word: 'pasta', emoji: '🍝' }, { word: 'butter', emoji: '🧈' }, { word: 'biscuits', emoji: '🍪' },
   { word: 'ice cream', emoji: '🍦' }, { word: 'honey', emoji: '🍯' }, { word: 'potatoes', emoji: '🥔' }, { word: 'corn', emoji: '🌽' },
-  { word: 'broccoli', emoji: '🥦' }, { word: 'fish', emoji: '🐟' }, { word: 'pears', emoji: '🍐' }, { word: 'oranges', emoji: '🍊' },
+  { word: 'broccoli', emoji: '🥦' }, { word: 'peas', emoji: '🟢' }, { word: 'pears', emoji: '🍐' }, { word: 'oranges', emoji: '🍊' },
 ]
 export const SHOP = {
   weNeed: 'We need',

@@ -30,14 +30,14 @@ export const STEPS: Record<string, SoundSteps> = {
   ch: { cueName: 'train sound', cueEmoji: '🚂', kidCue: 'Push your lips out, and go like a train. Choo choo!', syllables: syl('ch'), mid: ['teacher', 'picture'] },
   j: { cueName: 'jumping sound', cueEmoji: '🦘', kidCue: 'Push your lips out, and make the train sound with your voice on.', syllables: syl('j'), mid: ['magic', 'angel'] },
   v: { cueName: 'racing car sound', cueEmoji: '🏎️', kidCue: 'Bunny teeth on your lip, blow, and buzz your voice, like a racing car.', syllables: syl('v'), mid: ['seven', 'television'] },
-  l: { cueName: 'singing sound', cueEmoji: '🎵', kidCue: 'Lift your tongue up behind your top teeth, and sing. La, la, la!', syllables: syl('l'), mid: ['balloon', 'jelly', 'yellow', 'melon', 'lollipop'] },
+  l: { cueName: 'singing sound', cueEmoji: '🎵', kidCue: 'Lift your tongue up behind your top teeth, and sing. La, la, la!', syllables: syl('l'), mid: ['balloon', 'pillow', 'yellow', 'melon', 'lollipop'] },
   sblend: { cueName: 'sliding snake sound', cueEmoji: '⭐', kidCue: 'Make a long snake sound, then slide into the word.', syllables: [], mid: [] },
   r: { cueName: 'growly lion sound', cueEmoji: '🦁', kidCue: 'Pull your tongue back, round your lips a little, and growl like a lion.', syllables: syl('r'), mid: ['carrot', 'parrot', 'zebra', 'giraffe', 'strawberry'] },
   th: { cueName: 'windy tongue sound', cueEmoji: '👅', kidCue: 'Let your tongue peek out between your teeth, and gently blow.', syllables: [], mid: ['birthday', 'toothbrush'] },
 }
 
 const PLURAL = new Set(['glasses', 'jeans', 'scissors', 'chips', 'grapes', 'gloves', 'eyes', 'pants', 'shoes', 'lips', 'blocks'])
-const SOME = new Set(['milk', 'water', 'tea', 'juice', 'rice', 'honey', 'butter', 'gold', 'cheese', 'corn', 'bread', 'chocolate', 'jelly', 'jam', 'yoghurt', 'popcorn', 'soap', 'rain', 'snow', 'paper', 'salad', 'fire', 'lunch', 'magic', 'toast', 'sand', 'soup'])
+const SOME = new Set(['milk', 'water', 'tea', 'juice', 'rice', 'honey', 'butter', 'gold', 'cheese', 'corn', 'bread', 'chocolate', 'jam', 'yoghurt', 'popcorn', 'soap', 'rain', 'snow', 'paper', 'salad', 'fire', 'lunch', 'magic', 'toast', 'sand', 'soup'])
 const THE = new Set(['sun', 'moon', 'sea', 'sleep', 'fishing'])
 const NAMES = new Set(['mum', 'dad', 'nana', 'yellow'])
 const NUMBERS = new Set(['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'])

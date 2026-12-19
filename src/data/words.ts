@@ -8,9 +8,9 @@ export const PIC: Record<string, string> = {
   whale: '🐋', shark: '🦈', owl: '🦉', seal: '🦭', crab: '🦀', deer: '🦌', hippo: '🦛', gorilla: '🦍', kangaroo: '🦘', dinosaur: '🦕',
   worm: '🪱', bat: '🦇', spider: '🕷️', butterfly: '🦋', caterpillar: '🐛', octopus: '🐙', unicorn: '🦄', koala: '🐨',
   // food & drink
-  apple: '🍎', banana: '🍌', cookie: '🍪', milk: '🥛', juice: '🧃', bread: '🍞', egg: '🥚', cheese: '🧀', pizza: '🍕', carrot: '🥕',
+  apple: '🍎', banana: '🍌', cookie: '🍪', milk: '🥛', juice: '🧃', bread: '🍞', mango: '🥭', cheese: '🧀', pizza: '🍕', carrot: '🥕',
   grapes: '🍇', strawberry: '🍓', 'ice cream': '🍦', water: '💧', cake: '🎂', pie: '🥧', pear: '🍐', popcorn: '🍿', corn: '🌽', tomato: '🍅',
-  sandwich: '🥪', salad: '🥗', cherry: '🍒', chocolate: '🍫', chips: '🍟', lemon: '🍋', lollipop: '🍭', peach: '🍑', orange: '🍊', honey: '🍯',
+  salad: '🥗', cherry: '🍒', chocolate: '🍫', chips: '🍟', lemon: '🍋', lollipop: '🍭', peach: '🍑', orange: '🍊', honey: '🍯',
   dish: '🍲', mug: '☕', doughnut: '🍩', nut: '🥜', watermelon: '🍉', avocado: '🥑', mushroom: '🍄', tea: '🍵', soup: '🍲', rice: '🍚', pasta: '🍝',
   // toys & play
   ball: '⚽', teddy: '🧸', balloon: '🎈', kite: '🪁', train: '🚂', puzzle: '🧩', drum: '🥁', blocks: '🧱', yoyo: '🪀', robot: '🤖',
@@ -39,7 +39,7 @@ export const PIC: Record<string, string> = {
   lizard: '🦎', present: '🎁', fishing: '🎣', seashell: '🐚', picture: '🖼️', magic: '🪄', angel: '👼', television: '📺',
   yellow: '💛', melon: '🍈', parrot: '🦜', birthday: '🎂',
   // listening pairs
-  sip: '🥤', chip: '🍟', she: '👩', pork: '🥓',
+  sip: '🥤', chip: '🍟', she: '👩', pan: '🍳', fan: '🌀', jug: '🥛', pillow: '🛏️',
   // people
   boy: '👦', girl: '👧', baby: '👶', mum: '👩', dad: '👨', nana: '👵', pop: '👴', teacher: '🧑‍🏫', doctor: '🧑‍⚕️', friend: '🧒',
   witch: '🧙', fairy: '🧚', pirate: '🏴‍☠️', king: '🤴', queen: '👸', ghost: '👻', alien: '👽', clown: '🤡',
@@ -47,7 +47,7 @@ export const PIC: Record<string, string> = {
   one: '1️⃣', two: '2️⃣', three: '3️⃣', four: '4️⃣', five: '5️⃣', six: '6️⃣', seven: '7️⃣', eight: '8️⃣', nine: '9️⃣', ten: '🔟', zero: '0️⃣',
   // misc
   violin: '🎻', zip: '🤐', yacht: '🛥️', jar: '🏺', vase: '🏺', jet: '🛩️', smile: '😊', sleep: '😴', skate: '⛸️',
-  spoon3: '🥄', sky: '🌤️', lunch: '🍱', glove: '🧤', bridge: '🌉', cage: '🦜', jigsaw: '🧩', jelly: '🍮', jam: '🍓', yoghurt: '🥣',
+  spoon3: '🥄', sky: '🌤️', lunch: '🍱', glove: '🧤', bridge: '🌉', cage: '🦜', jigsaw: '🧩', jam: '🍓', yoghurt: '🥣',
 }
 
 /** Display/speak name for a dictionary key (keys like "coat2" are aliases with a different picture). */
