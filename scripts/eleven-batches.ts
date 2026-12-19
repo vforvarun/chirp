@@ -1,6 +1,6 @@
 // Plans ElevenLabs recording batches for the phrases that should use the ElevenLabs voice.
 //
-//   npx tsx scripts/eleven-batches.ts [--upto=<first phrase NOT to include>] [--chars=2000]
+//   npx tsx scripts/eleven-batches.ts [--upto=<first phrase NOT to include>] [--grep=<regex>] [--chars=2000]
 //
 // Writes .eleven/batches.json: [{ id, phrases: [{ text, say }], prompt }]. Each prompt is one phrase per
 // line; scripts/eleven-split.py later cuts the generated audio back into one clip per phrase using the
@@ -32,7 +32,9 @@ const firstFollow = T.touch(CATEGORIES.find((c) => c.id === FOLLOW_SETS[0])!.wor
 const upto = arg('upto', firstFollow)
 const end = all.indexOf(upto)
 if (end < 0) throw new Error(`--upto phrase not found: ${upto}`)
-const wanted = all.slice(0, end)
+// --grep=<regex>: record only matching phrases from anywhere in the list (ignores --upto)
+const grep = arg('grep', '')
+const wanted = grep ? all.filter((t) => new RegExp(grep).test(t)) : all.slice(0, end)
 
 const manifest = JSON.parse(fs.readFileSync('src/data/voice.json', 'utf8'))
 const done = new Set(Object.entries(manifest.files as Record<string, string>).filter(([, f]) => f.startsWith('el-')).map(([t]) => t))

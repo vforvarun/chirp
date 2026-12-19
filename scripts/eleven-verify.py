@@ -46,9 +46,12 @@ man = json.load(open(man_path))
 redo_path = os.path.join(ROOT, '.eleven', 'redo.json')
 redo = json.load(open(redo_path)) if os.path.exists(redo_path) else []
 for bid, text, heard, score in doubt:
-    bad = man['files'][text]
-    man['files'][text] = before[text]
-    if os.path.exists(os.path.join(ROOT, 'public', 'voice', bad)):
+    bad = man['files'].get(text, '')
+    if text in before:
+        man['files'][text] = before[text]
+    else:  # new phrase with no earlier recording: fall back to the device voice
+        man['files'].pop(text, None)
+    if bad and os.path.exists(os.path.join(ROOT, 'public', 'voice', bad)):
         os.remove(os.path.join(ROOT, 'public', 'voice', bad))
     if text not in redo:
         redo.append(text)
